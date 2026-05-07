@@ -15,7 +15,7 @@ function formatTime(value) {
 }
 
 export function HistoryPanel() {
-  const { dispatch, showToast, state } = useApp();
+  const { dispatch, showToast, state, summarizeHistory } = useApp();
   const [historyState, setHistoryState] = useState({
     loading: false,
     error: '',
@@ -41,6 +41,10 @@ export function HistoryPanel() {
       .then((data) => {
         if (!cancelled) {
           setHistoryState({ loading: false, error: '', data });
+          dispatch({
+            type: 'SET_MONITOR_HEALTH',
+            payload: { id: state.openMonitorId, health: summarizeHistory(data) },
+          });
         }
       })
       .catch((error) => {
@@ -54,12 +58,13 @@ export function HistoryPanel() {
     return () => {
       cancelled = true;
     };
-  }, [showToast, state.openMonitorId]);
+  }, [dispatch, showToast, state.openMonitorId, summarizeHistory]);
 
   if (!state.openMonitorId || !monitor) return null;
 
   const probes = historyState.data?.history ?? [];
   const latest = probes.slice(-20).reverse();
+  const summary = state.healthById[monitor.id];
 
   return (
     <section
@@ -71,7 +76,11 @@ export function HistoryPanel() {
         <div>
           <h2 className="font-mono text-sm font-medium text-text">{monitor.name}</h2>
           <p className="mt-1 font-mono text-[0.7rem] uppercase tracking-widest text-muted">
-            {historyState.loading ? 'Loading...' : historyState.data?.latest_status ?? 'Probe history'}
+            {historyState.loading
+              ? 'Loading...'
+              : summary?.latestStatus
+                ? `Latest ${summary.latestStatus}`
+                : 'Probe history'}
           </p>
         </div>
         <Button
@@ -99,6 +108,48 @@ export function HistoryPanel() {
           </p>
         ) : (
           <>
+            <div className="mb-6 grid border-l border-t border-border sm:grid-cols-4">
+              <div className="border-b border-r border-border p-4">
+                <div className="font-mono text-[0.62rem] uppercase tracking-widest text-muted">
+                  Recent Uptime
+                </div>
+                <div className="mt-2 font-mono text-xl font-light text-text">
+                  {summary?.recentUptime == null ? '-' : `${summary.recentUptime.toFixed(1)}%`}
+                </div>
+              </div>
+              <div className="border-b border-r border-border p-4">
+                <div className="font-mono text-[0.62rem] uppercase tracking-widest text-muted">
+                  Avg Latency
+                </div>
+                <div className="mt-2 font-mono text-xl font-light text-text">
+                  {summary?.averageLatency == null ? '-' : `${summary.averageLatency}ms`}
+                </div>
+              </div>
+              <div className="border-b border-r border-border p-4">
+                <div className="font-mono text-[0.62rem] uppercase tracking-widest text-muted">
+                  Failures
+                </div>
+                <div className="mt-2 font-mono text-xl font-light text-text">
+                  {summary?.failures ?? '-'}
+                </div>
+              </div>
+              <div className="border-b border-r border-border p-4">
+                <div className="font-mono text-[0.62rem] uppercase tracking-widest text-muted">
+                  Last Checked
+                </div>
+                <div className="mt-2 font-mono text-sm text-text">
+                  {summary?.checkedAt ? formatTime(summary.checkedAt) : '-'}
+                </div>
+              </div>
+            </div>
+            {summary?.latestError ? (
+              <div className="mb-6 border border-border bg-surface p-4">
+                <div className="font-mono text-[0.62rem] uppercase tracking-widest text-muted">
+                  Latest Error
+                </div>
+                <div className="mt-2 font-mono text-xs text-text-sub">{summary.latestError}</div>
+              </div>
+            ) : null}
             <ProbeSparkline probes={probes} />
             <div className="mt-6 overflow-x-auto border border-border">
               <table className="w-full border-collapse">
