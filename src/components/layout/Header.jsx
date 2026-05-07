@@ -1,4 +1,5 @@
 import { useApp } from '../../context/AppContext.jsx';
+import { Button } from '../ui/Button.jsx';
 
 function formatTime(value) {
   if (!value) return '--:--:--';
@@ -10,7 +11,8 @@ function formatTime(value) {
 }
 
 export function Header() {
-  const { state } = useApp();
+  const { loadInitialData, state } = useApp();
+  const refreshing = state.loading.stats || state.loading.monitors;
 
   return (
     <header className="fixed left-0 right-0 top-0 z-10 h-14 border-b border-border bg-bg">
@@ -19,8 +21,19 @@ export function Header() {
           <span className="font-light">Pul</span>
           <span className="font-semibold">se</span>
         </div>
-        <div className="font-mono text-[0.72rem] text-muted">
-          Last refreshed {formatTime(state.lastRefreshed)}
+        <div className="flex items-center gap-4">
+          <div className="hidden font-mono text-[0.72rem] text-muted sm:block">
+            Last refreshed {formatTime(state.lastRefreshed)}
+          </div>
+          <Button
+            type="button"
+            variant="ghost"
+            title="Refresh dashboard"
+            onClick={loadInitialData}
+            disabled={refreshing}
+          >
+            {refreshing ? 'Refreshing' : 'Refresh'}
+          </Button>
         </div>
       </div>
     </header>
