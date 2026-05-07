@@ -4,24 +4,50 @@ const stats = [
   {
     label: 'Total Monitors',
     value: (data) => data.total_monitors,
+    detail: 'Configured services',
   },
   {
     label: 'Total Probes',
     value: (data) => data.total_probes_recorded,
+    detail: 'Checks recorded',
   },
   {
     label: 'Overall Uptime',
     value: (data) => `${Number(data.overall_uptime_percentage ?? 0).toFixed(1)}%`,
+    detail: 'Across all probes',
   },
   {
     label: 'Avg Latency',
     value: (data) => `${Math.round(Number(data.average_response_time ?? 0))}ms`,
+    detail: 'Successful probes',
   },
 ];
 
 export function StatsGrid() {
-  const { state } = useApp();
+  const { refreshStats, state } = useApp();
   const loading = state.loading.stats || !state.stats;
+
+  if (state.errors.stats && !state.stats) {
+    return (
+      <section className="border border-border bg-surface p-5" aria-label="Dashboard stats error">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="font-mono text-[0.7rem] uppercase tracking-widest text-text">
+              Stats unavailable
+            </p>
+            <p className="mt-2 font-mono text-xs text-text-sub">{state.errors.stats}</p>
+          </div>
+          <button
+            type="button"
+            onClick={refreshStats}
+            className="border border-border px-3.5 py-1.5 font-mono text-[0.7rem] uppercase tracking-widest text-text transition-colors duration-150 hover:bg-text hover:text-bg"
+          >
+            Retry
+          </button>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section
@@ -44,6 +70,7 @@ export function StatsGrid() {
           >
             {loading ? '-' : stat.value(state.stats)}
           </span>
+          <span className="font-mono text-[0.68rem] text-text-sub">{stat.detail}</span>
         </div>
       ))}
     </section>
