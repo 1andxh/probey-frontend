@@ -9,6 +9,8 @@ function formatLatency(value) {
   return value == null ? '-' : `${Math.round(Number(value))}ms`;
 }
 
+const quickExamples = ['google', 'github.com', 'https://openai.com'];
+
 export function LandingPage() {
   const { isAuthenticated } = useAuth();
   const [url, setUrl] = useState('');
@@ -85,32 +87,55 @@ export function LandingPage() {
       </header>
 
       <Container>
-        <section className="grid gap-10 py-14 lg:grid-cols-[1fr_0.9fr] lg:items-start">
-          <div>
+        <section className="grid gap-8 py-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
+          <div className="pt-2">
             <p className="font-mono text-[0.72rem] uppercase tracking-widest text-muted">
-              Uptime, latency, and probe history
+              Public check now, saved monitors after sign-in
             </p>
-            <h1 className="mt-5 max-w-3xl font-serif text-5xl font-light leading-none text-text sm:text-6xl">
-              Monitor the services that keep your work alive.
+            <h1 className="mt-5 max-w-2xl font-serif text-5xl font-light leading-none text-text sm:text-[3.75rem]">
+              Know if a service is alive before your users do.
             </h1>
-            <p className="mt-6 max-w-2xl font-mono text-sm leading-7 text-text-sub">
-              Pulse tracks websites and APIs, records every probe, and turns service health into a
-              focused dashboard for quick triage.
+            <p className="mt-6 max-w-xl font-sans text-[0.95rem] leading-7 text-text-sub">
+              Pulse checks websites and APIs, tracks uptime and latency, and keeps probe history
+              tidy enough to scan when something starts acting strange.
             </p>
+            <div className="mt-8 grid max-w-xl border-l border-t border-border sm:grid-cols-3">
+              {[
+                ['1', 'Run a quick check'],
+                ['2', 'Save monitors'],
+                ['3', 'Review probe history'],
+              ].map(([step, label]) => (
+                <div key={step} className="border-b border-r border-border p-4">
+                  <div className="font-mono text-[0.62rem] text-muted">0{step}</div>
+                  <div className="mt-2 font-mono text-[0.7rem] uppercase tracking-widest text-text">
+                    {label}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
 
-          <section className="border border-border bg-surface p-5" aria-labelledby="quick-check">
-            <h2
-              id="quick-check"
-              className="font-mono text-[0.72rem] uppercase tracking-widest text-text"
-            >
-              Quick Check
-            </h2>
-            <p className="mt-3 font-mono text-xs leading-6 text-text-sub">
-              Test a URL once without saving it. Sign in for monitors, stats, and probe history.
-            </p>
+          <section className="border border-border bg-surface" aria-labelledby="quick-check">
+            <div className="border-b border-border p-5">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <h2
+                    id="quick-check"
+                    className="font-mono text-[0.72rem] uppercase tracking-widest text-text"
+                  >
+                    Quick Check
+                  </h2>
+                  <p className="mt-3 max-w-md font-sans text-[0.82rem] leading-6 text-text-sub">
+                    Try any URL or domain once. Nothing gets saved until you sign in.
+                  </p>
+                </div>
+                <span className="border border-border px-2 py-1 font-mono text-[0.62rem] uppercase tracking-widest text-muted">
+                  Live
+                </span>
+              </div>
+            </div>
 
-            <form onSubmit={onSubmit} className="mt-5 flex flex-col gap-3">
+            <form onSubmit={onSubmit} className="grid gap-4 p-5">
               <label className="grid gap-2">
                 <input
                   value={url}
@@ -136,33 +161,60 @@ export function LandingPage() {
                   </span>
                 ) : null}
               </label>
-              <Button type="submit" disabled={!canSubmit}>
-                {checking ? 'Checking' : 'Run check'}
-              </Button>
+
+              <div className="flex flex-wrap gap-2">
+                {quickExamples.map((example) => (
+                  <button
+                    key={example}
+                    type="button"
+                    onClick={() => {
+                      setUrl(example);
+                      setError('');
+                      setResult(null);
+                    }}
+                    className="border border-border px-2.5 py-1 font-mono text-[0.62rem] text-text-sub transition-colors duration-150 hover:bg-bg hover:text-text"
+                  >
+                    {example}
+                  </button>
+                ))}
+              </div>
+
+              <div className="flex items-center justify-between gap-4 border-t border-border pt-4">
+                <p className="font-mono text-[0.62rem] uppercase tracking-widest text-muted">
+                  {checking ? 'Probe in progress' : result ? 'Latest result' : 'Ready to probe'}
+                </p>
+                <Button type="submit" disabled={!canSubmit}>
+                  {checking ? 'Checking' : 'Run check'}
+                </Button>
+              </div>
             </form>
 
             {error ? (
-              <div className="mt-5 border border-border bg-bg p-4 font-mono text-xs text-text-sub">
+              <div className="border-t border-border bg-bg p-4 font-mono text-xs text-text-sub">
                 {error}
               </div>
             ) : null}
 
             {result ? (
-              <div className="mt-5 grid gap-3 border border-border bg-bg p-4 font-mono text-xs text-text-sub">
-                <div className="flex items-center justify-between gap-4">
-                  <span>Status</span>
-                  <span className="uppercase text-text">{result.is_up ? 'Up' : 'Down'}</span>
+              <div className="grid border-t border-border bg-bg font-mono text-xs text-text-sub sm:grid-cols-3">
+                <div className="border-b border-border p-4 sm:border-b-0 sm:border-r">
+                  <div className="text-[0.62rem] uppercase tracking-widest text-muted">Status</div>
+                  <div className="mt-2 text-lg uppercase text-text">{result.is_up ? 'Up' : 'Down'}</div>
                 </div>
-                <div className="flex items-center justify-between gap-4">
-                  <span>Latency</span>
-                  <span className="text-text">{formatLatency(result.latency_ms)}</span>
+                <div className="border-b border-border p-4 sm:border-b-0 sm:border-r">
+                  <div className="text-[0.62rem] uppercase tracking-widest text-muted">Latency</div>
+                  <div className="mt-2 text-lg text-text">{formatLatency(result.latency_ms)}</div>
                 </div>
-                <div className="flex items-center justify-between gap-4">
-                  <span>HTTP</span>
-                  <span className="text-text">{result.status_code ?? '-'}</span>
+                <div className="border-b border-border p-4 sm:border-b-0">
+                  <div className="text-[0.62rem] uppercase tracking-widest text-muted">HTTP</div>
+                  <div className="mt-2 text-lg text-text">{result.status_code ?? '-'}</div>
                 </div>
-                <div className="break-all text-text">{result.url}</div>
-                {result.error_message ? <div>{result.error_message}</div> : null}
+                <div className="p-4 sm:col-span-3">
+                  <div className="break-all text-text">{result.url}</div>
+                  {result.error || result.error_message ? (
+                    <div className="mt-2">{result.error ?? result.error_message}</div>
+                  ) : null}
+                </div>
               </div>
             ) : null}
           </section>
@@ -178,7 +230,7 @@ export function LandingPage() {
               <div className="font-mono text-[0.68rem] uppercase tracking-widest text-muted">
                 {label}
               </div>
-              <p className="mt-3 font-mono text-xs leading-6 text-text-sub">{detail}</p>
+              <p className="mt-3 font-sans text-[0.82rem] leading-6 text-text-sub">{detail}</p>
             </div>
           ))}
         </section>
