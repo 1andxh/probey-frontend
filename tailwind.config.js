@@ -11,6 +11,7 @@ export default {
         text: 'var(--text)',
       },
       fontFamily: {
+        sans: ['Inter', 'sans-serif'],
         mono: ['Azeret Mono', 'monospace'],
         serif: ['Cormorant Garamond', 'serif'],
       },
