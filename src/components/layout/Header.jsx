@@ -27,8 +27,8 @@ export function Header() {
     <header className="fixed left-0 right-0 top-0 z-10 h-14 border-b border-border bg-bg">
       <div className="flex h-full items-center justify-between px-8">
         <Link to="/" className="font-serif text-[1.6rem] uppercase tracking-[0.12em] text-text">
-          <span className="font-light">Pul</span>
-          <span className="font-semibold">se</span>
+          <span className="font-light">Pro</span>
+          <span className="font-semibold">bey</span>
         </Link>
         <div className="flex items-center gap-3">
           <div className="hidden font-mono text-[0.72rem] text-muted sm:block">

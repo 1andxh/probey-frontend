@@ -65,7 +65,7 @@ export function StatsGrid() {
           </span>
           <span
             className={`font-mono text-[1.8rem] font-light leading-none text-text ${
-              loading ? 'animate-pulseFade' : ''
+              loading ? 'animate-softFade' : ''
             }`}
           >
             {loading ? '-' : stat.value(state.stats)}

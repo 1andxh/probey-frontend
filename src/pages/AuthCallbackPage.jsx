@@ -45,10 +45,10 @@ export function AuthCallbackPage() {
     <main className="flex min-h-screen items-center justify-center px-5 py-12">
       <section className="w-full max-w-md border border-border bg-surface p-6">
         <Link to="/" className="font-serif text-[1.8rem] uppercase tracking-[0.12em] text-text">
-          <span className="font-light">Pul</span>
-          <span className="font-semibold">se</span>
+          <span className="font-light">Pro</span>
+          <span className="font-semibold">bey</span>
         </Link>
-        <p className="mt-8 animate-pulseFade font-mono text-[0.72rem] uppercase tracking-widest text-muted">
+        <p className="mt-8 animate-softFade font-mono text-[0.72rem] uppercase tracking-widest text-muted">
           {message}
         </p>
       </section>

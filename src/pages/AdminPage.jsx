@@ -81,8 +81,8 @@ export function AdminPage() {
         <Container>
           <div className="flex h-16 items-center justify-between gap-4">
             <Link to="/dashboard" className="font-serif text-[1.7rem] uppercase tracking-[0.12em] text-text">
-              <span className="font-light">Pul</span>
-              <span className="font-semibold">se</span>
+              <span className="font-light">Pro</span>
+              <span className="font-semibold">bey</span>
             </Link>
             <div className="flex items-center gap-2">
               <Link
