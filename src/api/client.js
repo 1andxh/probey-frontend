@@ -1,6 +1,7 @@
+const CONFIGURED_BASE = import.meta.env.VITE_API_URL?.trim();
 const BASE =
-  import.meta.env.VITE_API_URL ||
-  (import.meta.env.DEV ? '/api' : 'https://pulse-vlkw.onrender.com');
+  CONFIGURED_BASE || (import.meta.env.DEV ? '' : 'https://pulse-vlkw.onrender.com');
+const TOKEN_KEY = 'pulse_access_token';
 
 class ApiError extends Error {
   constructor(message, status) {
@@ -25,12 +26,17 @@ function extractMessage(data) {
 
 async function req(method, path, body) {
   let res;
+  const token = getAuthToken();
+  const headers = {
+    ...(body ? { 'Content-Type': 'application/json' } : {}),
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+  };
 
   try {
     res = await fetch(BASE + path, {
       method,
       credentials: 'include',
-      headers: body ? { 'Content-Type': 'application/json' } : undefined,
+      headers: Object.keys(headers).length > 0 ? headers : undefined,
       body: body ? JSON.stringify(body) : undefined,
     });
   } catch (error) {
@@ -57,19 +63,113 @@ async function req(method, path, body) {
   return data;
 }
 
+function getAuthToken() {
+  return window.sessionStorage.getItem(TOKEN_KEY);
+}
+
+function setAuthToken(token) {
+  if (token) {
+    window.sessionStorage.setItem(TOKEN_KEY, token);
+  } else {
+    window.sessionStorage.removeItem(TOKEN_KEY);
+  }
+}
+
+function setRefreshToken(token) {
+  if (token) {
+    window.sessionStorage.setItem('pulse_refresh_token', token);
+  } else {
+    window.sessionStorage.removeItem('pulse_refresh_token');
+  }
+}
+
+function extractToken(data) {
+  return (
+    data?.access_token ||
+    data?.accessToken ||
+    data?.token ||
+    data?.access ||
+    data?.data?.access_token ||
+    null
+  );
+}
+
+function normalizeUser(data) {
+  if (!data) return null;
+  const source = data.user ?? data;
+  return {
+    ...source,
+    name: source.name ?? source.full_name ?? source.email,
+    role: source.role ?? 'user',
+    avatar_url: source.avatar_url ?? null,
+  };
+}
+
+async function login(body) {
+  const data = await req('POST', '/auth/login', body);
+  const token = extractToken(data);
+  setAuthToken(token);
+
+  if (data?.user || data?.email || data?.full_name) {
+    return normalizeUser(data);
+  }
+  if (token) {
+    return normalizeUser(await req('GET', '/auth/me'));
+  }
+  const profile = await req('GET', '/auth/me');
+  return normalizeUser(profile);
+}
+
+async function register(body) {
+  const payload = {
+    full_name: body.full_name ?? body.name,
+    email: body.email,
+    password: body.password,
+  };
+  const data = await req('POST', '/auth/register', payload);
+  const token = extractToken(data);
+  setAuthToken(token);
+
+  if (token) {
+    return normalizeUser(data?.user ? data.user : await req('GET', '/auth/me'));
+  }
+
+  try {
+    return await login({ email: payload.email, password: payload.password });
+  } catch (error) {
+    console.error(error);
+    return normalizeUser(data);
+  }
+}
+
+async function logout() {
+  try {
+    await req('POST', '/auth/logout');
+  } finally {
+    setAuthToken(null);
+    setRefreshToken(null);
+  }
+}
+
+function completeOAuthCallback({ accessToken, refreshToken }) {
+  setAuthToken(accessToken);
+  setRefreshToken(refreshToken);
+}
+
 function redirect(path) {
   window.location.assign(BASE + path);
 }
 
 export const api = {
   auth: {
-    me: () => req('GET', '/auth/me'),
-    login: (body) => req('POST', '/auth/login', body),
-    register: (body) => req('POST', '/auth/register', body),
-    logout: () => req('POST', '/auth/logout'),
-    googleStart: () => redirect('/auth/google/login'),
+    me: async () => normalizeUser(await req('GET', '/auth/me')),
+    login,
+    register,
+    logout,
+    completeOAuthCallback,
+    googleStart: () => redirect('/auth/google'),
   },
-  quickCheck: (body) => req('POST', '/quick-check', body),
+  quickCheck: (body) => req('GET', `/quick-check?url=${encodeURIComponent(body.url)}`),
   userStats: () => req('GET', '/stats'),
   getStats: () => req('GET', '/stats'),
   listMonitors: () => req('GET', '/monitors/'),
