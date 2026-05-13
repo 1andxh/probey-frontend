@@ -29,7 +29,8 @@ async function req(method, path, body) {
   try {
     res = await fetch(BASE + path, {
       method,
-      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      headers: body ? { 'Content-Type': 'application/json' } : undefined,
       body: body ? JSON.stringify(body) : undefined,
     });
   } catch (error) {
@@ -56,7 +57,20 @@ async function req(method, path, body) {
   return data;
 }
 
+function redirect(path) {
+  window.location.assign(BASE + path);
+}
+
 export const api = {
+  auth: {
+    me: () => req('GET', '/auth/me'),
+    login: (body) => req('POST', '/auth/login', body),
+    register: (body) => req('POST', '/auth/register', body),
+    logout: () => req('POST', '/auth/logout'),
+    googleStart: () => redirect('/auth/google/login'),
+  },
+  quickCheck: (body) => req('POST', '/quick-check', body),
+  userStats: () => req('GET', '/stats'),
   getStats: () => req('GET', '/stats'),
   listMonitors: () => req('GET', '/monitors/'),
   createMonitor: (body) => req('POST', '/monitors/', body),
@@ -64,4 +78,7 @@ export const api = {
   updateMonitor: (id, body) => req('PATCH', `/monitors/${id}`, body),
   deleteMonitor: (id) => req('DELETE', `/monitors/${id}`),
   getHistory: (id) => req('GET', `/history/${id}/`),
+  adminStats: () => req('GET', '/admin/stats'),
+  adminUsers: () => req('GET', '/admin/users'),
+  adminDeleteUser: (id) => req('DELETE', `/admin/users/${id}`),
 };

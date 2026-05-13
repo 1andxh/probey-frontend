@@ -1,76 +1,84 @@
-import { useEffect } from 'react';
-import { AppProvider, useApp } from './context/AppContext.jsx';
-import { Container } from './components/layout/Container.jsx';
-import { Header } from './components/layout/Header.jsx';
-import { StatsGrid } from './components/stats/StatsGrid.jsx';
-import { AddMonitorForm } from './components/monitors/AddMonitorForm.jsx';
-import { MonitorTable } from './components/monitors/MonitorTable.jsx';
-import { HistoryPanel } from './components/history/HistoryPanel.jsx';
-import { Button } from './components/ui/Button.jsx';
-import { Toast } from './components/ui/Toast.jsx';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { AuthProvider, useAuth } from './context/AuthContext.jsx';
+import { AdminPage } from './pages/AdminPage.jsx';
+import { DashboardPage } from './pages/DashboardPage.jsx';
+import { LandingPage } from './pages/LandingPage.jsx';
+import { LoginPage } from './pages/LoginPage.jsx';
+import { RegisterPage } from './pages/RegisterPage.jsx';
 
-function Dashboard() {
-  const { dispatch, loadInitialData, state } = useApp();
-
-  useEffect(() => {
-    loadInitialData();
-  }, [loadInitialData]);
-
-  useEffect(() => {
-    function onKeyDown(event) {
-      if (event.key !== 'Escape') return;
-      if (state.formOpen) {
-        dispatch({ type: 'TOGGLE_FORM', payload: false });
-        return;
-      }
-      if (state.openMonitorId) {
-        dispatch({ type: 'SET_OPEN_MONITOR', payload: null });
-      }
-    }
-
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [dispatch, state.formOpen, state.openMonitorId]);
-
+function LoadingScreen() {
   return (
-    <>
-      <Header />
-      <main className="pt-24 pb-16">
-        <Container>
-          <StatsGrid />
-
-          <section className="mt-10" aria-labelledby="monitors-heading">
-            <div className="mb-4 flex items-center justify-between gap-4">
-              <h1
-                id="monitors-heading"
-                className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-text-sub"
-              >
-                Monitors
-              </h1>
-              <Button
-                type="button"
-                onClick={() => dispatch({ type: 'TOGGLE_FORM' })}
-                aria-expanded={state.formOpen}
-              >
-                {state.formOpen ? 'Close' : '+ Add'}
-              </Button>
-            </div>
-
-            <AddMonitorForm />
-            <MonitorTable />
-            <HistoryPanel />
-          </section>
-        </Container>
-      </main>
-      <Toast />
-    </>
+    <main className="flex min-h-screen items-center justify-center px-6">
+      <p className="animate-pulseFade font-mono text-[0.75rem] uppercase tracking-widest text-muted">
+        Loading Pulse
+      </p>
+    </main>
   );
+}
+
+function ProtectedRoute({ children }) {
+  const { isAuthenticated, loading } = useAuth();
+  if (loading) return <LoadingScreen />;
+  if (!isAuthenticated) return <Navigate to="/login" replace />;
+  return children;
+}
+
+function PublicOnlyRoute({ children }) {
+  const { isAuthenticated, loading } = useAuth();
+  if (loading) return <LoadingScreen />;
+  if (isAuthenticated) return <Navigate to="/dashboard" replace />;
+  return children;
+}
+
+function AdminRoute({ children }) {
+  const { isAdmin, isAuthenticated, loading } = useAuth();
+  if (loading) return <LoadingScreen />;
+  if (!isAuthenticated) return <Navigate to="/login" replace />;
+  if (!isAdmin) return <Navigate to="/dashboard" replace />;
+  return children;
 }
 
 export default function App() {
   return (
-    <AppProvider>
-      <Dashboard />
-    </AppProvider>
+    <BrowserRouter>
+      <AuthProvider>
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route
+            path="/login"
+            element={
+              <PublicOnlyRoute>
+                <LoginPage />
+              </PublicOnlyRoute>
+            }
+          />
+          <Route
+            path="/register"
+            element={
+              <PublicOnlyRoute>
+                <RegisterPage />
+              </PublicOnlyRoute>
+            }
+          />
+          <Route
+            path="/dashboard"
+            element={
+              <ProtectedRoute>
+                <DashboardPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin"
+            element={
+              <AdminRoute>
+                <AdminPage />
+              </AdminRoute>
+            }
+          />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </AuthProvider>
+    </BrowserRouter>
   );
 }
