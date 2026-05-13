@@ -1,7 +1,7 @@
 const CONFIGURED_BASE = import.meta.env.VITE_API_URL?.trim();
 const BASE =
   CONFIGURED_BASE || (import.meta.env.DEV ? '' : 'https://pulse-vlkw.onrender.com');
-const TOKEN_KEY = 'pulse_access_token';
+const TOKEN_KEY = 'probey_access_token';
 
 class ApiError extends Error {
   constructor(message, status) {
@@ -77,9 +77,9 @@ function setAuthToken(token) {
 
 function setRefreshToken(token) {
   if (token) {
-    window.sessionStorage.setItem('pulse_refresh_token', token);
+    window.sessionStorage.setItem('probey_refresh_token', token);
   } else {
-    window.sessionStorage.removeItem('pulse_refresh_token');
+    window.sessionStorage.removeItem('probey_refresh_token');
   }
 }
 

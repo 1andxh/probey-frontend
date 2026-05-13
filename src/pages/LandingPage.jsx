@@ -54,8 +54,8 @@ export function LandingPage() {
         <Container>
           <div className="flex h-16 items-center justify-between gap-4">
             <Link to="/" className="font-serif text-[1.7rem] uppercase tracking-[0.12em] text-text">
-              <span className="font-light">Pul</span>
-              <span className="font-semibold">se</span>
+              <span className="font-light">Pro</span>
+              <span className="font-semibold">bey</span>
             </Link>
             <div className="flex items-center gap-2">
               {isAuthenticated ? (
@@ -96,7 +96,7 @@ export function LandingPage() {
               Know if a service is alive before your users do.
             </h1>
             <p className="mt-6 max-w-xl font-sans text-[0.95rem] leading-7 text-text-sub">
-              Pulse checks websites and APIs, tracks uptime and latency, and keeps probe history
+              Probey checks websites and APIs, tracks uptime and latency, and keeps probe history
               tidy enough to scan when something starts acting strange.
             </p>
             <div className="mt-8 grid max-w-xl border-l border-t border-border sm:grid-cols-3">

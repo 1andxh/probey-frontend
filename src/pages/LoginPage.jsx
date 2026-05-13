@@ -30,8 +30,8 @@ export function LoginPage() {
     <main className="flex min-h-screen items-center justify-center px-5 py-12">
       <section className="w-full max-w-md border border-border bg-surface p-6">
         <Link to="/" className="font-serif text-[1.8rem] uppercase tracking-[0.12em] text-text">
-          <span className="font-light">Pul</span>
-          <span className="font-semibold">se</span>
+          <span className="font-light">Pro</span>
+          <span className="font-semibold">bey</span>
         </Link>
         <h1 className="mt-8 font-mono text-[0.78rem] uppercase tracking-widest text-text">
           Sign in
@@ -74,7 +74,7 @@ export function LoginPage() {
           Continue with Google
         </Button>
         <p className="mt-6 font-mono text-xs text-text-sub">
-          New to Pulse?{' '}
+          New to Probey?{' '}
           <Link to="/register" className="text-text underline underline-offset-4">
             Create an account
           </Link>

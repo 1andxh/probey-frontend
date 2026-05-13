@@ -34,7 +34,7 @@ export function MonitorTable() {
         <tbody>
           {state.loading.monitors ? (
             Array.from({ length: 4 }).map((_, index) => (
-              <tr key={index} className="animate-pulseFade">
+              <tr key={index} className="animate-softFade">
                 <td className="border-t border-surface py-4 px-3">
                   <div className="h-4 w-32 bg-surface" />
                 </td>

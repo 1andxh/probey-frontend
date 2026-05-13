@@ -95,7 +95,7 @@ export function HistoryPanel() {
 
       <div className="px-5 py-5">
         {historyState.loading ? (
-          <p className="animate-pulseFade py-10 text-center font-mono text-[0.75rem] uppercase tracking-widest text-muted">
+          <p className="animate-softFade py-10 text-center font-mono text-[0.75rem] uppercase tracking-widest text-muted">
             Fetching probe history...
           </p>
         ) : historyState.error ? (

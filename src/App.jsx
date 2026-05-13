@@ -10,8 +10,8 @@ import { RegisterPage } from './pages/RegisterPage.jsx';
 function LoadingScreen() {
   return (
     <main className="flex min-h-screen items-center justify-center px-6">
-      <p className="animate-pulseFade font-mono text-[0.75rem] uppercase tracking-widest text-muted">
-        Loading Pulse
+      <p className="animate-softFade font-mono text-[0.75rem] uppercase tracking-widest text-muted">
+        Loading Probey
       </p>
     </main>
   );

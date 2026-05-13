@@ -16,7 +16,7 @@ export default {
         serif: ['Cormorant Garamond', 'serif'],
       },
       keyframes: {
-        pulseFade: {
+        softFade: {
           '0%, 100%': { opacity: '1' },
           '50%': { opacity: '.3' },
         },
@@ -34,7 +34,7 @@ export default {
         },
       },
       animation: {
-        pulseFade: 'pulseFade 1.4s ease-out infinite',
+        softFade: 'softFade 1.4s ease-out infinite',
         reveal: 'reveal 180ms ease-out both',
         toastIn: 'toastIn 200ms ease-out both',
         panelIn: 'panelIn 200ms ease-out both',
