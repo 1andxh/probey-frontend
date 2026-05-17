@@ -23,9 +23,9 @@ const initialState = {
 };
 
 function summarizeHistory(response) {
-  const history = response?.history ?? [];
-  const latest = history.at(-1) ?? null;
-  const visible = history.slice(-20);
+  const history = Array.isArray(response) ? response : response?.history ?? [];
+  const latest = history[0] ?? null;
+  const visible = history.slice(0, 20);
   const up = visible.filter((probe) => probe.is_up);
   const failures = visible.length - up.length;
   const averageLatency =
@@ -38,7 +38,7 @@ function summarizeHistory(response) {
   return {
     latest,
     latestStatus: latest ? (latest.is_up ? 'up' : 'down') : 'unknown',
-    checkedAt: latest?.timestamp ?? null,
+    checkedAt: latest?.checked_at ?? latest?.timestamp ?? null,
     latency: latest?.is_up ? Math.round(Number(latest.latency_ms || 0)) : null,
     recentUptime: visible.length === 0 ? null : Math.round((up.length / visible.length) * 1000) / 10,
     averageLatency,

@@ -3,9 +3,11 @@ import { AuthProvider, useAuth } from './context/AuthContext.jsx';
 import { AdminPage } from './pages/AdminPage.jsx';
 import { AuthCallbackPage } from './pages/AuthCallbackPage.jsx';
 import { DashboardPage } from './pages/DashboardPage.jsx';
+import { ForgotPasswordPage } from './pages/ForgotPasswordPage.jsx';
 import { LandingPage } from './pages/LandingPage.jsx';
 import { LoginPage } from './pages/LoginPage.jsx';
 import { RegisterPage } from './pages/RegisterPage.jsx';
+import { ResetPasswordPage } from './pages/ResetPasswordPage.jsx';
 
 function LoadingScreen() {
   return (
@@ -46,6 +48,8 @@ export default function App() {
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/auth/callback" element={<AuthCallbackPage />} />
+          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+          <Route path="/reset-password/:token" element={<ResetPasswordPage />} />
           <Route
             path="/login"
             element={

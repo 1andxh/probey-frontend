@@ -6,7 +6,7 @@ import { Button } from '../ui/Button.jsx';
 const initialForm = {
   name: '',
   url: '',
-  check_interval: 60,
+  check_interval: 30,
 };
 
 function validate(form) {
@@ -18,9 +18,12 @@ function validate(form) {
   }
 
   try {
-    new URL(form.url);
+    const url = new URL(form.url);
+    if (url.protocol !== 'https:') {
+      return 'URL must start with https://';
+    }
   } catch {
-    return 'Enter a valid URL';
+    return 'Enter a valid https:// URL';
   }
 
   if (!Number.isInteger(interval) || interval < 10 || interval > 3600) {
@@ -90,6 +93,7 @@ export function AddMonitorForm() {
             <input
               value={form.url}
               onChange={(event) => setForm((current) => ({ ...current, url: event.target.value }))}
+              placeholder="https://example.com"
               className="border border-border bg-bg px-3 py-2 font-mono text-sm text-text focus:border-text focus:outline-none"
               type="url"
               required
