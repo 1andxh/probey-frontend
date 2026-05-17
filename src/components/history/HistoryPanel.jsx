@@ -62,8 +62,10 @@ export function HistoryPanel() {
 
   if (!state.openMonitorId || !monitor) return null;
 
-  const probes = historyState.data?.history ?? [];
-  const latest = probes.slice(-20).reverse();
+  const probes = Array.isArray(historyState.data)
+    ? historyState.data
+    : historyState.data?.history ?? [];
+  const latest = probes.slice(0, 20);
   const summary = state.healthById[monitor.id];
 
   return (
@@ -173,7 +175,7 @@ export function HistoryPanel() {
                   {latest.map((probe) => (
                     <tr key={probe.id}>
                       <td className="border-t border-surface py-2.5 px-5 font-mono text-[0.75rem] text-text-sub">
-                        {formatTime(probe.timestamp)}
+                        {formatTime(probe.checked_at ?? probe.timestamp)}
                       </td>
                       <td className="border-t border-surface py-2.5 px-5 font-mono text-[0.75rem] text-text-sub">
                         {probe.is_up ? 'UP' : 'DOWN'}

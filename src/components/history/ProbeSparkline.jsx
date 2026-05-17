@@ -3,7 +3,7 @@ function formatTooltip(probe) {
     hour: '2-digit',
     minute: '2-digit',
     second: '2-digit',
-  }).format(new Date(probe.timestamp));
+  }).format(new Date(probe.checked_at ?? probe.timestamp));
 
   if (!probe.is_up) {
     return `${time} DOWN`;
@@ -13,7 +13,7 @@ function formatTooltip(probe) {
 }
 
 export function ProbeSparkline({ probes }) {
-  const visible = probes.slice(-60);
+  const visible = probes.slice(0, 60).reverse();
   const maxLatency = Math.max(
     1,
     ...visible.filter((probe) => probe.is_up).map((probe) => Number(probe.latency_ms) || 0),

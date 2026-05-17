@@ -7,13 +7,13 @@ const stats = [
     detail: 'Configured services',
   },
   {
-    label: 'Total Probes',
-    value: (data) => data.total_probes_recorded,
-    detail: 'Checks recorded',
+    label: 'Active Monitors',
+    value: (data) => data.active_monitors ?? '-',
+    detail: 'Currently running',
   },
   {
     label: 'Overall Uptime',
-    value: (data) => `${Number(data.overall_uptime_percentage ?? 0).toFixed(1)}%`,
+    value: (data) => `${Number(data.uptime_percentage ?? data.overall_uptime_percentage ?? 0).toFixed(1)}%`,
     detail: 'Across all probes',
   },
   {

@@ -8,6 +8,12 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   const loadUser = useCallback(async () => {
+    if (!api.auth.hasAccessToken()) {
+      setUser(null);
+      setLoading(false);
+      return null;
+    }
+
     setLoading(true);
     try {
       const profile = await api.auth.me();
@@ -25,6 +31,22 @@ export function AuthProvider({ children }) {
   }, []);
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const accessToken = params.get('access_token');
+    const refreshToken = params.get('refresh_token');
+
+    if (accessToken) {
+      api.auth.completeOAuthCallback({ accessToken, refreshToken });
+      params.delete('access_token');
+      params.delete('refresh_token');
+      const query = params.toString();
+      window.history.replaceState(
+        null,
+        '',
+        `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`,
+      );
+    }
+
     loadUser();
   }, [loadUser]);
 
@@ -36,7 +58,7 @@ export function AuthProvider({ children }) {
 
   const register = useCallback(async (body) => {
     const profile = await api.auth.register(body);
-    setUser(profile);
+    setUser(profile?.is_verified === false ? null : profile);
     return profile;
   }, []);
 
@@ -46,6 +68,11 @@ export function AuthProvider({ children }) {
     } finally {
       setUser(null);
     }
+  }, []);
+
+  const clearSession = useCallback(() => {
+    api.auth.clearSession();
+    setUser(null);
   }, []);
 
   const value = useMemo(
@@ -58,8 +85,9 @@ export function AuthProvider({ children }) {
       login,
       register,
       logout,
+      clearSession,
     }),
-    [user, loading, loadUser, login, register, logout],
+    [user, loading, loadUser, login, register, logout, clearSession],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
