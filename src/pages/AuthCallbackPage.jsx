@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../api/client.js';
+import { AuthShell } from '../components/layout/AuthShell.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 
 export function AuthCallbackPage() {
@@ -42,15 +43,11 @@ export function AuthCallbackPage() {
   }, [loadUser, navigate, params]);
 
   return (
-    <main className="flex min-h-screen items-center justify-center px-5 py-12">
-      <section className="w-full max-w-md border border-border bg-surface p-6">
-        <Link to="/" className="font-serif text-[1.8rem] font-light uppercase tracking-[0.12em] text-text">
-          Probey
-        </Link>
-        <p className="mt-8 animate-softFade font-mono text-[0.72rem] uppercase tracking-widest text-muted">
-          {message}
-        </p>
-      </section>
-    </main>
+    <AuthShell title="">
+      <p className="mt-8 flex items-center gap-2 font-sans text-sm text-text-sub">
+        <span className="h-2 w-2 animate-pulseDot rounded-full bg-accent" aria-hidden="true" />
+        {message}
+      </p>
+    </AuthShell>
   );
 }
