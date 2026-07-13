@@ -33,6 +33,9 @@ function validate(form) {
   return '';
 }
 
+const inputClass =
+  'rounded-lg border border-border bg-bg px-3.5 py-2.5 font-mono text-sm text-text focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30';
+
 export function AddMonitorForm() {
   const { dispatch, showToast, state } = useApp();
   const { createMonitor } = useMonitors();
@@ -70,7 +73,7 @@ export function AddMonitorForm() {
         state.formOpen ? 'mb-4 max-h-96 opacity-100' : 'max-h-0 opacity-0'
       }`}
     >
-      <form onSubmit={onSubmit} className="border border-border bg-surface p-4">
+      <form onSubmit={onSubmit} className="rounded-2xl border border-border bg-surface p-5 shadow-card">
         <div className="grid gap-4 md:grid-cols-[1fr_1.5fr_10rem_auto] md:items-end">
           <label className="flex flex-col gap-2">
             <span className="font-mono text-[0.65rem] uppercase tracking-widest text-muted">
@@ -79,7 +82,7 @@ export function AddMonitorForm() {
             <input
               value={form.name}
               onChange={(event) => setForm((current) => ({ ...current, name: event.target.value }))}
-              className="border border-border bg-bg px-3 py-2 font-mono text-sm text-text focus:border-text focus:outline-none"
+              className={inputClass}
               minLength={8}
               maxLength={255}
               required
@@ -94,7 +97,7 @@ export function AddMonitorForm() {
               value={form.url}
               onChange={(event) => setForm((current) => ({ ...current, url: event.target.value }))}
               placeholder="https://example.com"
-              className="border border-border bg-bg px-3 py-2 font-mono text-sm text-text focus:border-text focus:outline-none"
+              className={inputClass}
               type="url"
               required
             />
@@ -109,7 +112,7 @@ export function AddMonitorForm() {
               onChange={(event) =>
                 setForm((current) => ({ ...current, check_interval: event.target.value }))
               }
-              className="border border-border bg-bg px-3 py-2 font-mono text-sm text-text focus:border-text focus:outline-none"
+              className={inputClass}
               type="number"
               min={10}
               max={3600}
