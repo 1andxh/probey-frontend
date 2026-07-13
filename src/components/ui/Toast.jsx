@@ -9,7 +9,7 @@ export function Toast() {
     <div
       role="status"
       aria-live="polite"
-      className="fixed bottom-6 right-6 max-w-[calc(100vw-3rem)] border border-border bg-text px-4 py-3 font-mono text-[0.75rem] text-bg animate-toastIn"
+      className="fixed bottom-6 right-6 z-20 max-w-[calc(100vw-3rem)] rounded-xl border border-border bg-surface-2 px-4 py-3 font-sans text-sm text-text shadow-popover animate-toastIn"
     >
       {toast.message}
     </div>
