@@ -12,6 +12,12 @@ export function MonitorRow({ monitor }) {
   const health = state.healthById[monitor.id];
   const healthLabel =
     health?.latestStatus === 'up' ? 'Up' : health?.latestStatus === 'down' ? 'Down' : 'Unknown';
+  const healthColor =
+    health?.latestStatus === 'up'
+      ? 'text-success'
+      : health?.latestStatus === 'down'
+        ? 'text-danger'
+        : 'text-muted';
 
   function onRowClick() {
     dispatch({ type: 'SET_OPEN_MONITOR', payload: selected ? null : monitor.id });
@@ -47,12 +53,12 @@ export function MonitorRow({ monitor }) {
 
   return (
     <tr
-      className={`cursor-pointer transition-colors duration-100 hover:bg-surface ${
-        selected ? 'bg-surface' : 'bg-bg'
+      className={`cursor-pointer transition-colors duration-100 hover:bg-surface-2 ${
+        selected ? 'bg-surface-2' : ''
       }`}
       onClick={onRowClick}
     >
-      <td className="border-t border-surface py-3 px-3 font-mono text-sm font-medium text-text">
+      <td className="border-t border-border py-3.5 px-4 font-sans text-sm font-medium text-text">
         <div className="max-w-[13rem] truncate">{monitor.name}</div>
         {health?.checkedAt ? (
           <div className="mt-1 font-mono text-[0.68rem] text-muted">
@@ -60,23 +66,23 @@ export function MonitorRow({ monitor }) {
           </div>
         ) : null}
       </td>
-      <td className="hidden border-t border-surface py-3 px-3 font-mono text-xs text-muted sm:table-cell">
+      <td className="hidden border-t border-border py-3.5 px-4 font-mono text-xs text-muted sm:table-cell">
         <div className="max-w-[20rem] truncate">{monitor.url}</div>
       </td>
-      <td className="border-t border-surface py-3 px-3">
-        <div className="font-mono text-sm uppercase tracking-wider text-text">{healthLabel}</div>
+      <td className="border-t border-border py-3.5 px-4">
+        <div className={`font-sans text-sm font-semibold ${healthColor}`}>{healthLabel}</div>
         {health?.latency ? (
           <div className="mt-1 font-mono text-[0.68rem] text-muted">{health.latency}ms</div>
         ) : null}
       </td>
-      <td className="border-t border-surface py-3 px-3">
+      <td className="border-t border-border py-3.5 px-4">
         <Badge active={monitor.is_active} />
       </td>
-      <td className="hidden border-t border-surface py-3 px-3 font-mono text-sm text-text-sub md:table-cell">
+      <td className="hidden border-t border-border py-3.5 px-4 font-mono text-sm text-text-sub md:table-cell">
         {monitor.check_interval}s
       </td>
-      <td className="border-t border-surface py-3 px-3">
-        <div className="flex justify-end gap-3">
+      <td className="border-t border-border py-3.5 px-4">
+        <div className="flex justify-end gap-2">
           {busy ? (
             <span className="self-center font-mono text-[0.68rem] uppercase tracking-widest text-muted">
               Updating

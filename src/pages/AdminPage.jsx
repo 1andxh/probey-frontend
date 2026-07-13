@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../api/client.js';
 import { Button } from '../components/ui/Button.jsx';
 import { Container } from '../components/layout/Container.jsx';
+import { Logo } from '../components/layout/Logo.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 
 const statItems = [
@@ -77,16 +78,14 @@ export function AdminPage() {
 
   return (
     <main className="min-h-screen pb-16">
-      <header className="border-b border-border bg-bg">
+      <header className="border-b border-border bg-bg/80 backdrop-blur-md">
         <Container>
           <div className="flex h-16 items-center justify-between gap-4">
-            <Link to="/dashboard" className="font-serif text-[1.7rem] font-light uppercase tracking-[0.12em] text-text">
-              Probey
-            </Link>
+            <Logo to="/dashboard" />
             <div className="flex items-center gap-2">
               <Link
                 to="/dashboard"
-                className="border border-transparent px-3.5 py-1.5 font-mono text-[0.7rem] uppercase tracking-widest text-muted transition-colors duration-150 hover:bg-surface hover:text-text"
+                className="rounded-lg px-3.5 py-2 font-sans text-sm font-medium text-text-sub transition-colors duration-150 hover:bg-surface-2 hover:text-text"
               >
                 Dashboard
               </Link>
@@ -103,32 +102,34 @@ export function AdminPage() {
 
       <Container>
         <section className="py-10">
-          <p className="font-mono text-[0.72rem] uppercase tracking-widest text-muted">
+          <p className="font-mono text-[0.72rem] uppercase tracking-widest text-accent">
             Admin dashboard
           </p>
-          <h1 className="mt-3 font-serif text-4xl font-light text-text">Platform overview</h1>
+          <h1 className="mt-3 font-sans text-4xl font-extrabold tracking-tight text-text">
+            Platform overview
+          </h1>
         </section>
 
         {error ? (
-          <div className="mb-5 border border-border bg-surface p-4 font-mono text-xs text-text-sub">
+          <div className="mb-5 rounded-xl border border-danger/20 bg-danger/5 p-4 font-sans text-sm text-danger">
             {error}
           </div>
         ) : null}
 
-        <section className="grid border-l border-t border-border md:grid-cols-5" aria-label="Admin stats">
+        <section className="grid grid-cols-2 gap-3 md:grid-cols-5" aria-label="Admin stats">
           {statItems.map(([label, getter]) => (
-            <div key={label} className="border-b border-r border-border p-5">
+            <div key={label} className="rounded-2xl border border-border bg-surface p-5 shadow-card">
               <div className="font-mono text-[0.65rem] uppercase tracking-widest text-muted">
                 {label}
               </div>
-              <div className="mt-3 font-mono text-2xl font-light text-text">
+              <div className="mt-3 font-sans text-2xl font-bold text-text">
                 {loading || !stats ? '-' : getter(stats)}
               </div>
             </div>
           ))}
         </section>
 
-        <section className="mt-10 overflow-x-auto border border-border" aria-label="Users">
+        <section className="mt-10 overflow-x-auto rounded-2xl border border-border bg-surface shadow-card" aria-label="Users">
           <table className="w-full border-collapse">
             <thead>
               <tr>
@@ -136,7 +137,7 @@ export function AdminPage() {
                   <th
                     key={heading}
                     scope="col"
-                    className="py-2 px-3 text-left font-mono text-[0.62rem] font-normal uppercase tracking-widest text-muted last:text-right"
+                    className="py-3 px-4 text-left font-mono text-[0.62rem] font-normal uppercase tracking-widest text-muted last:text-right"
                   >
                     {heading}
                   </th>
@@ -146,33 +147,33 @@ export function AdminPage() {
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan={5} className="py-12 text-center font-mono text-xs uppercase tracking-widest text-muted">
+                  <td colSpan={5} className="py-12 text-center font-sans text-sm text-text-sub">
                     Loading users
                   </td>
                 </tr>
               ) : users.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="py-12 text-center font-mono text-xs uppercase tracking-widest text-muted">
+                  <td colSpan={5} className="py-12 text-center font-sans text-sm text-text-sub">
                     No users found
                   </td>
                 </tr>
               ) : (
                 users.map((item) => (
-                  <tr key={item.id}>
-                    <td className="border-t border-surface py-3 px-3">
-                      <div className="font-mono text-sm text-text">{item.name || item.email}</div>
+                  <tr key={item.id} className="transition-colors hover:bg-surface-2">
+                    <td className="border-t border-border py-3.5 px-4">
+                      <div className="font-sans text-sm font-medium text-text">{item.name || item.email}</div>
                       <div className="mt-1 font-mono text-[0.68rem] text-muted">{item.email}</div>
                     </td>
-                    <td className="border-t border-surface py-3 px-3 font-mono text-xs uppercase tracking-widest text-text-sub">
+                    <td className="border-t border-border py-3.5 px-4 font-mono text-xs uppercase tracking-widest text-text-sub">
                       {item.role}
                     </td>
-                    <td className="border-t border-surface py-3 px-3 font-mono text-sm text-text-sub">
+                    <td className="border-t border-border py-3.5 px-4 font-sans text-sm text-text-sub">
                       {item.monitor_count}
                     </td>
-                    <td className="border-t border-surface py-3 px-3 font-mono text-sm text-text-sub">
+                    <td className="border-t border-border py-3.5 px-4 font-sans text-sm text-text-sub">
                       {formatDate(item.created_at)}
                     </td>
-                    <td className="border-t border-surface py-3 px-3 text-right">
+                    <td className="border-t border-border py-3.5 px-4 text-right">
                       <Button
                         type="button"
                         variant="danger"
