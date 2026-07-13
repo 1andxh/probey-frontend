@@ -20,20 +20,20 @@ export function ProbeSparkline({ probes }) {
   );
 
   return (
-    <div className="overflow-x-auto pb-2" aria-label="Last 60 probes">
+    <div className="overflow-x-auto rounded-xl border border-border bg-bg p-3 pb-2" aria-label="Last 60 probes">
       <div className="flex h-12 min-w-max items-end gap-0.5">
         {visible.map((probe) => {
           const height = probe.is_up
             ? Math.max(4, Math.round((Number(probe.latency_ms) / maxLatency) * 36))
-            : 4;
+            : 6;
 
           return (
             <div key={probe.id} className="group relative flex h-12 w-2 items-end justify-center">
               <div
-                className={`${probe.is_up ? 'bg-text' : 'bg-border'} w-2`}
+                className={`w-2 rounded-sm ${probe.is_up ? 'bg-success' : 'bg-danger'}`}
                 style={{ height: `${height}px` }}
               />
-              <div className="pointer-events-none absolute bottom-11 left-1/2 hidden -translate-x-1/2 whitespace-nowrap bg-text px-2 py-1 font-mono text-[0.62rem] text-bg group-hover:block">
+              <div className="pointer-events-none absolute bottom-11 left-1/2 z-10 hidden -translate-x-1/2 whitespace-nowrap rounded-md bg-surface-2 px-2 py-1 font-mono text-[0.62rem] text-text shadow-popover group-hover:block">
                 {formatTooltip(probe)}
               </div>
             </div>
