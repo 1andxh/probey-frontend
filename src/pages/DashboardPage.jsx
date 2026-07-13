@@ -40,11 +40,9 @@ function DashboardContent() {
       <main className="pt-24 pb-16">
         <Container>
           {user && user.is_verified === false ? (
-            <section className="mb-6 border border-border bg-surface p-4">
-              <p className="font-mono text-[0.7rem] uppercase tracking-widest text-text">
-                Verify your email
-              </p>
-              <p className="mt-2 font-sans text-[0.82rem] leading-6 text-text-sub">
+            <section className="mb-6 rounded-2xl border border-warning/20 bg-warning/10 p-4">
+              <p className="font-sans text-sm font-semibold text-warning">Verify your email</p>
+              <p className="mt-2 font-sans text-sm leading-6 text-text-sub">
                 You are signed in, but some monitor actions may stay locked until you verify your
                 email from the link we sent.
               </p>
@@ -54,10 +52,7 @@ function DashboardContent() {
 
           <section className="mt-10" aria-labelledby="monitors-heading">
             <div className="mb-4 flex items-center justify-between gap-4">
-              <h1
-                id="monitors-heading"
-                className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-text-sub"
-              >
+              <h1 id="monitors-heading" className="font-sans text-lg font-semibold text-text">
                 Monitors
               </h1>
               <Button
