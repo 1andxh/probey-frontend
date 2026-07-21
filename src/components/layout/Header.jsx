@@ -29,9 +29,8 @@ export function Header() {
       <div className="flex h-full items-center justify-between px-6 sm:px-8">
         <Logo />
         <div className="flex items-center gap-3">
-          <div className="hidden items-center gap-1 font-mono text-xs text-muted sm:flex">
+          <div className="hidden font-mono text-xs text-muted sm:block">
             Last refreshed {formatTime(state.lastRefreshed)}
-            <span className="inline-block h-[1em] w-[0.5em] translate-y-[0.1em] bg-accent animate-blink" aria-hidden="true" />
           </div>
           <Button
             type="button"
