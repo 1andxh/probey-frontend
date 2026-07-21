@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '../components/ui/Button.jsx';
 import { AuthShell, authInputClass } from '../components/layout/AuthShell.jsx';
@@ -36,9 +36,9 @@ export function RegisterPage() {
   return (
     <AuthShell title="Create account">
       {successEmail ? (
-        <div className="mt-5 rounded-xl border border-success/20 bg-success/10 p-4">
-          <p className="font-sans text-sm font-semibold text-success">Account created</p>
-          <p className="mt-3 font-sans text-sm leading-6 text-text-sub">
+        <div className="mt-5 rounded-sm border border-success/20 bg-success/10 p-4">
+          <p className="font-mono text-sm font-semibold text-success">Account created</p>
+          <p className="mt-3 font-mono text-sm leading-6 text-text-sub">
             Check your email to verify your account before signing in.
           </p>
           <p className="mt-3 break-all font-mono text-xs text-text">{successEmail}</p>
@@ -90,12 +90,12 @@ export function RegisterPage() {
                 className={authInputClass}
               />
             </label>
-            {error ? <p className="font-sans text-sm text-danger">{error}</p> : null}
+            {error ? <p className="font-mono text-sm text-danger">{error}</p> : null}
             <Button type="submit" disabled={submitting} className="w-full">
               {submitting ? 'Creating' : 'Create account'}
             </Button>
           </form>
-          <p className="mt-6 font-sans text-sm text-text-sub">
+          <p className="mt-6 font-mono text-sm text-text-sub">
             Already have an account?{' '}
             <Link to="/login" className="font-medium text-accent hover:underline underline-offset-4">
               Sign in

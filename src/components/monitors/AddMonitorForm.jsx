@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { useApp } from '../../context/AppContext.jsx';
 import { useMonitors } from '../../hooks/useMonitors.js';
 import { Button } from '../ui/Button.jsx';
@@ -34,7 +34,7 @@ function validate(form) {
 }
 
 const inputClass =
-  'rounded-lg border border-border bg-bg px-3.5 py-2.5 font-mono text-sm text-text focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30';
+  'rounded-sm border border-border bg-bg px-3.5 py-2.5 font-mono text-sm text-text focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent';
 
 export function AddMonitorForm() {
   const { dispatch, showToast, state } = useApp();
@@ -73,7 +73,7 @@ export function AddMonitorForm() {
         state.formOpen ? 'mb-4 max-h-96 opacity-100' : 'max-h-0 opacity-0'
       }`}
     >
-      <form onSubmit={onSubmit} className="rounded-2xl border border-border bg-surface p-5 shadow-card">
+      <form onSubmit={onSubmit} className="rounded-none border border-border bg-surface p-5">
         <div className="grid gap-4 md:grid-cols-[1fr_1.5fr_10rem_auto] md:items-end">
           <label className="flex flex-col gap-2">
             <span className="font-mono text-[0.65rem] uppercase tracking-widest text-muted">

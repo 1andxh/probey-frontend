@@ -7,6 +7,7 @@ export default {
         surface: 'rgb(var(--surface) / <alpha-value>)',
         'surface-2': 'rgb(var(--surface-2) / <alpha-value>)',
         border: 'rgb(var(--border) / <alpha-value>)',
+        'border-strong': 'rgb(var(--border-strong) / <alpha-value>)',
         muted: 'rgb(var(--muted) / <alpha-value>)',
         'text-sub': 'rgb(var(--text-sub) / <alpha-value>)',
         text: 'rgb(var(--text) / <alpha-value>)',
@@ -17,13 +18,13 @@ export default {
         warning: 'rgb(var(--warning) / <alpha-value>)',
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        mono: ['Azeret Mono', 'monospace'],
+        sans: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
-      boxShadow: {
-        card: '0 1px 0 0 rgba(255,255,255,0.03) inset, 0 12px 32px -16px rgba(0,0,0,0.6)',
-        glow: '0 0 0 1px rgba(198,255,92,0.15), 0 0 32px -8px rgba(198,255,92,0.35)',
-        popover: '0 20px 48px -12px rgba(0,0,0,0.7)',
+      borderRadius: {
+        none: '0px',
+        sm: '2px',
+        DEFAULT: '2px',
       },
       keyframes: {
         softFade: {
@@ -42,9 +43,17 @@ export default {
           '0%': { opacity: '0', transform: 'translateY(-6px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
-        pulseDot: {
-          '0%, 100%': { boxShadow: '0 0 0 0 currentColor' },
-          '50%': { boxShadow: '0 0 0 4px transparent' },
+        blip: {
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '.25' },
+        },
+        blink: {
+          '0%, 49%': { opacity: '1' },
+          '50%, 100%': { opacity: '0' },
+        },
+        sweep: {
+          '0%': { transform: 'translateX(-100%)' },
+          '100%': { transform: 'translateX(400%)' },
         },
       },
       animation: {
@@ -52,7 +61,9 @@ export default {
         reveal: 'reveal 180ms ease-out both',
         toastIn: 'toastIn 200ms ease-out both',
         panelIn: 'panelIn 200ms ease-out both',
-        pulseDot: 'pulseDot 2s ease-in-out infinite',
+        blip: 'blip 1.4s steps(2, jump-none) infinite',
+        blink: 'blink 1s steps(1) infinite',
+        sweep: 'sweep 0.9s linear infinite',
       },
     },
   },

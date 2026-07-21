@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api/client.js';
 import { Button } from '../components/ui/Button.jsx';
@@ -62,7 +62,7 @@ export function ResetPasswordPage() {
             className={authInputClass}
           />
         </label>
-        {error ? <p className="font-sans text-sm text-danger">{error}</p> : null}
+        {error ? <p className="font-mono text-sm text-danger">{error}</p> : null}
         <Button type="submit" disabled={submitting} className="w-full">
           {submitting ? 'Saving' : 'Save password'}
         </Button>

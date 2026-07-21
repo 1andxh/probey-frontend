@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { useApp } from '../../context/AppContext.jsx';
 import { useMonitors } from '../../hooks/useMonitors.js';
 import { Badge } from '../ui/Badge.jsx';
@@ -58,7 +58,7 @@ export function MonitorRow({ monitor }) {
       }`}
       onClick={onRowClick}
     >
-      <td className="border-t border-border py-3.5 px-4 font-sans text-sm font-medium text-text">
+      <td className="border-t border-border py-3.5 px-4 font-mono text-sm font-medium text-text">
         <div className="max-w-[13rem] truncate">{monitor.name}</div>
         {health?.checkedAt ? (
           <div className="mt-1 font-mono text-[0.68rem] text-muted">
@@ -70,7 +70,7 @@ export function MonitorRow({ monitor }) {
         <div className="max-w-[20rem] truncate">{monitor.url}</div>
       </td>
       <td className="border-t border-border py-3.5 px-4">
-        <div className={`font-sans text-sm font-semibold ${healthColor}`}>{healthLabel}</div>
+        <div className={`font-mono text-sm font-semibold ${healthColor}`}>{healthLabel}</div>
         {health?.latency ? (
           <div className="mt-1 font-mono text-[0.68rem] text-muted">{health.latency}ms</div>
         ) : null}

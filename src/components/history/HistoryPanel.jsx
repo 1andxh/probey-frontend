@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useState } from 'react';
+﻿import { useEffect, useMemo, useState } from 'react';
 import { api } from '../../api/client.js';
 import { useApp } from '../../context/AppContext.jsx';
 import { Button } from '../ui/Button.jsx';
-import { ProbeSparkline } from './ProbeSparkline.jsx';
+import { LatencyTrace } from '../ui/LatencyTrace.jsx';
 
 function formatTime(value) {
   return new Intl.DateTimeFormat(undefined, {
@@ -72,11 +72,11 @@ export function HistoryPanel() {
     <section
       role="region"
       aria-label={`Probe history for ${monitor.name}`}
-      className="mt-4 rounded-2xl border border-border bg-surface shadow-card animate-panelIn"
+      className="mt-4 rounded-none border border-border bg-surface animate-panelIn"
     >
       <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-4">
         <div>
-          <h2 className="font-sans text-sm font-semibold text-text">{monitor.name}</h2>
+          <h2 className="font-mono text-sm font-semibold text-text">{monitor.name}</h2>
           <p className="mt-1 font-mono text-[0.7rem] uppercase tracking-widest text-muted">
             {historyState.loading
               ? 'Loading...'
@@ -111,49 +111,51 @@ export function HistoryPanel() {
         ) : (
           <>
             <div className="mb-6 grid gap-3 sm:grid-cols-4">
-              <div className="rounded-xl border border-border bg-bg p-4">
+              <div className="rounded-sm border border-border bg-bg p-4">
                 <div className="font-mono text-[0.62rem] uppercase tracking-widest text-muted">
                   Recent Uptime
                 </div>
-                <div className="mt-2 font-sans text-xl font-bold text-text">
+                <div className="mt-2 font-mono text-xl font-bold text-text">
                   {summary?.recentUptime == null ? '-' : `${summary.recentUptime.toFixed(1)}%`}
                 </div>
               </div>
-              <div className="rounded-xl border border-border bg-bg p-4">
+              <div className="rounded-sm border border-border bg-bg p-4">
                 <div className="font-mono text-[0.62rem] uppercase tracking-widest text-muted">
                   Avg Latency
                 </div>
-                <div className="mt-2 font-sans text-xl font-bold text-text">
+                <div className="mt-2 font-mono text-xl font-bold text-text">
                   {summary?.averageLatency == null ? '-' : `${summary.averageLatency}ms`}
                 </div>
               </div>
-              <div className="rounded-xl border border-border bg-bg p-4">
+              <div className="rounded-sm border border-border bg-bg p-4">
                 <div className="font-mono text-[0.62rem] uppercase tracking-widest text-muted">
                   Failures
                 </div>
-                <div className="mt-2 font-sans text-xl font-bold text-danger">
+                <div className="mt-2 font-mono text-xl font-bold text-danger">
                   {summary?.failures ?? '-'}
                 </div>
               </div>
-              <div className="rounded-xl border border-border bg-bg p-4">
+              <div className="rounded-sm border border-border bg-bg p-4">
                 <div className="font-mono text-[0.62rem] uppercase tracking-widest text-muted">
                   Last Checked
                 </div>
-                <div className="mt-2 font-sans text-sm font-semibold text-text">
+                <div className="mt-2 font-mono text-sm font-semibold text-text">
                   {summary?.checkedAt ? formatTime(summary.checkedAt) : '-'}
                 </div>
               </div>
             </div>
             {summary?.latestError ? (
-              <div className="mb-6 rounded-xl border border-danger/20 bg-danger/5 p-4">
+              <div className="mb-6 rounded-sm border border-danger/20 bg-danger/5 p-4">
                 <div className="font-mono text-[0.62rem] uppercase tracking-widest text-danger">
                   Latest Error
                 </div>
                 <div className="mt-2 font-mono text-xs text-text-sub">{summary.latestError}</div>
               </div>
             ) : null}
-            <ProbeSparkline probes={probes} />
-            <div className="mt-6 overflow-x-auto rounded-xl border border-border">
+            <div className="overflow-x-auto rounded-none border border-border bg-bg p-3" aria-label="Latency trace, last 60 probes">
+              <LatencyTrace probes={probes} width={560} height={56} />
+            </div>
+            <div className="mt-6 overflow-x-auto rounded-sm border border-border">
               <table className="w-full border-collapse">
                 <thead>
                   <tr>

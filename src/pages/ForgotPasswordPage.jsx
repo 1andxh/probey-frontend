@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api/client.js';
 import { Button } from '../components/ui/Button.jsx';
@@ -29,7 +29,7 @@ export function ForgotPasswordPage() {
 
   return (
     <AuthShell title="Reset password">
-      <p className="mt-3 font-sans text-sm leading-6 text-text-sub">
+      <p className="mt-3 font-mono text-sm leading-6 text-text-sub">
         Enter your email and we will send a reset link if the account exists.
       </p>
       <form onSubmit={onSubmit} className="mt-5 grid gap-4">
@@ -46,13 +46,13 @@ export function ForgotPasswordPage() {
             className={authInputClass}
           />
         </label>
-        {message ? <p className="font-sans text-sm text-success">{message}</p> : null}
-        {error ? <p className="font-sans text-sm text-danger">{error}</p> : null}
+        {message ? <p className="font-mono text-sm text-success">{message}</p> : null}
+        {error ? <p className="font-mono text-sm text-danger">{error}</p> : null}
         <Button type="submit" disabled={submitting} className="w-full">
           {submitting ? 'Sending' : 'Send reset link'}
         </Button>
       </form>
-      <p className="mt-6 font-sans text-sm text-text-sub">
+      <p className="mt-6 font-mono text-sm text-text-sub">
         Remembered it?{' '}
         <Link to="/login" className="font-medium text-accent hover:underline underline-offset-4">
           Sign in

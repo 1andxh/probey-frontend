@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+﻿import { useEffect } from 'react';
 import { AppProvider, useApp } from '../context/AppContext.jsx';
 import { Container } from '../components/layout/Container.jsx';
 import { Header } from '../components/layout/Header.jsx';
@@ -40,9 +40,9 @@ function DashboardContent() {
       <main className="pt-24 pb-16">
         <Container>
           {user && user.is_verified === false ? (
-            <section className="mb-6 rounded-2xl border border-warning/20 bg-warning/10 p-4">
-              <p className="font-sans text-sm font-semibold text-warning">Verify your email</p>
-              <p className="mt-2 font-sans text-sm leading-6 text-text-sub">
+            <section className="mb-6 rounded-none border border-warning/20 bg-warning/10 p-4">
+              <p className="font-mono text-sm font-semibold text-warning">Verify your email</p>
+              <p className="mt-2 font-mono text-sm leading-6 text-text-sub">
                 You are signed in, but some monitor actions may stay locked until you verify your
                 email from the link we sent.
               </p>
@@ -52,7 +52,7 @@ function DashboardContent() {
 
           <section className="mt-10" aria-labelledby="monitors-heading">
             <div className="mb-4 flex items-center justify-between gap-4">
-              <h1 id="monitors-heading" className="font-sans text-lg font-semibold text-text">
+              <h1 id="monitors-heading" className="font-mono text-lg font-semibold text-text">
                 Monitors
               </h1>
               <Button
