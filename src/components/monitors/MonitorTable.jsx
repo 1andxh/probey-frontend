@@ -1,4 +1,4 @@
-import { useApp } from '../../context/AppContext.jsx';
+﻿import { useApp } from '../../context/AppContext.jsx';
 import { Button } from '../ui/Button.jsx';
 import { MonitorRow } from './MonitorRow.jsx';
 
@@ -7,7 +7,7 @@ export function MonitorTable() {
   const colSpan = 6;
 
   return (
-    <div className="overflow-x-auto rounded-2xl border border-border bg-surface shadow-card">
+    <div className="overflow-x-auto border border-border-strong bg-surface">
       <table className="w-full border-collapse">
         <thead>
           <tr>
@@ -45,7 +45,7 @@ export function MonitorTable() {
                   <div className="h-5 w-16 rounded bg-surface-2" />
                 </td>
                 <td className="border-t border-border py-4 px-4">
-                  <div className="h-5 w-20 rounded-full bg-surface-2" />
+                  <div className="h-5 w-20 rounded-sm bg-surface-2" />
                 </td>
                 <td className="hidden border-t border-border py-4 px-4 md:table-cell">
                   <div className="h-3 w-10 rounded bg-surface-2" />
@@ -58,8 +58,8 @@ export function MonitorTable() {
           ) : state.errors.monitors ? (
             <tr>
               <td colSpan={colSpan} className="py-12 px-5 text-center">
-                <p className="font-sans text-sm font-semibold text-text">Monitors unavailable</p>
-                <p className="mt-2 font-sans text-sm text-text-sub">{state.errors.monitors}</p>
+                <p className="font-mono text-sm font-semibold text-text">Monitors unavailable</p>
+                <p className="mt-2 font-mono text-sm text-text-sub">{state.errors.monitors}</p>
                 <Button type="button" className="mt-5" onClick={loadInitialData}>
                   Retry
                 </Button>
@@ -68,7 +68,7 @@ export function MonitorTable() {
           ) : state.monitors.length === 0 ? (
             <tr>
               <td colSpan={colSpan} className="py-14 px-5 text-center">
-                <p className="font-sans text-sm text-text-sub">No monitors yet</p>
+                <p className="font-mono text-sm text-text-sub">No monitors yet</p>
                 <Button
                   type="button"
                   className="mt-5"

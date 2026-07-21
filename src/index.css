@@ -7,15 +7,16 @@
   --surface: 19 21 25;
   --surface-2: 28 31 38;
   --border: 36 39 46;
+  --border-strong: 58 63 74;
   --muted: 107 114 128;
   --text-sub: 154 161 172;
   --text: 244 245 247;
 
-  --accent: 198 255 92;
+  --accent: 255 180 84;
   --accent-contrast: 10 11 13;
   --success: 52 211 153;
   --danger: 248 113 113;
-  --warning: 251 191 92;
+  --warning: 255 138 62;
 }
 
 * {
@@ -25,16 +26,23 @@
 html {
   background: rgb(var(--bg));
   color: rgb(var(--text));
-  font-family: 'Inter', sans-serif;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
 }
 
 body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
-  background:
-    radial-gradient(1200px 480px at 20% -10%, rgb(var(--accent) / 0.07), transparent),
-    rgb(var(--bg));
+  background: rgb(var(--bg));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
 
 button,

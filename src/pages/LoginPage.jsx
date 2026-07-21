@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../api/client.js';
 import { Button } from '../components/ui/Button.jsx';
@@ -38,17 +38,17 @@ export function LoginPage() {
   return (
     <AuthShell title="Sign in">
       {verified ? (
-        <p className="mt-4 rounded-lg border border-success/20 bg-success/10 p-3 font-sans text-sm text-success">
+        <p className="mt-4 rounded-sm border border-success/20 bg-success/10 p-3 font-mono text-sm text-success">
           {verified === 'already' ? 'Email already verified.' : 'Email verified. You can now sign in.'}
         </p>
       ) : null}
       {reset === 'success' ? (
-        <p className="mt-4 rounded-lg border border-success/20 bg-success/10 p-3 font-sans text-sm text-success">
+        <p className="mt-4 rounded-sm border border-success/20 bg-success/10 p-3 font-mono text-sm text-success">
           Password reset successful. Sign in with your new password.
         </p>
       ) : null}
       {registered === 'verify' ? (
-        <p className="mt-4 rounded-lg border border-border bg-bg p-3 font-sans text-sm text-text-sub">
+        <p className="mt-4 rounded-sm border border-border bg-bg p-3 font-mono text-sm text-text-sub">
           Account created. Check your email for the verification link before continuing.
         </p>
       ) : null}
@@ -81,8 +81,8 @@ export function LoginPage() {
             className={authInputClass}
           />
         </label>
-        {error ? <p className="font-sans text-sm text-danger">{error}</p> : null}
-        <Link to="/forgot-password" className="font-sans text-xs text-text-sub underline underline-offset-4 hover:text-text">
+        {error ? <p className="font-mono text-sm text-danger">{error}</p> : null}
+        <Link to="/forgot-password" className="font-mono text-xs text-text-sub underline underline-offset-4 hover:text-text">
           Forgot password?
         </Link>
         <Button type="submit" disabled={submitting} className="w-full">
@@ -97,7 +97,7 @@ export function LoginPage() {
       >
         Continue with Google
       </Button>
-      <p className="mt-6 font-sans text-sm text-text-sub">
+      <p className="mt-6 font-mono text-sm text-text-sub">
         New to Probey?{' '}
         <Link to="/register" className="font-medium text-accent hover:underline underline-offset-4">
           Create an account

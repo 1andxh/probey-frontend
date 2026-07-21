@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../api/client.js';
 import { AuthShell } from '../components/layout/AuthShell.jsx';
@@ -44,9 +44,9 @@ export function AuthCallbackPage() {
 
   return (
     <AuthShell title="">
-      <p className="mt-8 flex items-center gap-2 font-sans text-sm text-text-sub">
-        <span className="h-2 w-2 animate-pulseDot rounded-full bg-accent" aria-hidden="true" />
+      <p className="mt-8 font-mono text-sm text-text-sub">
         {message}
+        <span className="ml-1 inline-block h-[1em] w-[0.5em] translate-y-[0.15em] bg-accent animate-blink" aria-hidden="true" />
       </p>
     </AuthShell>
   );

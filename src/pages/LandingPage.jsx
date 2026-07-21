@@ -1,7 +1,8 @@
-import { useState } from 'react';
+﻿import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api/client.js';
 import { Button } from '../components/ui/Button.jsx';
+import { StatusTag } from '../components/ui/Badge.jsx';
 import { Container } from '../components/layout/Container.jsx';
 import { Logo } from '../components/layout/Logo.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
@@ -33,6 +34,12 @@ export function LandingPage() {
         ? 'URLs cannot contain spaces.'
         : '';
   const canSubmit = !checking && !validationMessage;
+  const urlInputRef = useRef(null);
+
+  function focusQuickCheck() {
+    urlInputRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    urlInputRef.current?.focus();
+  }
 
   async function onSubmit(event) {
     event.preventDefault();
@@ -57,15 +64,15 @@ export function LandingPage() {
 
   return (
     <main className="min-h-screen">
-      <header className="border-b border-border bg-bg/80 backdrop-blur-md">
+      <header className="border-b-2 border-border-strong bg-bg">
         <Container>
           <div className="flex h-16 items-center justify-between gap-4">
             <Logo />
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1 sm:gap-2">
               {isAuthenticated ? (
                 <Link
                   to="/dashboard"
-                  className="rounded-lg bg-accent px-3.5 py-2 font-sans text-sm font-medium text-accent-contrast transition hover:brightness-110"
+                  className="whitespace-nowrap rounded-sm bg-accent px-2.5 py-2 font-mono text-sm font-medium text-accent-contrast transition hover:brightness-110 sm:px-3.5"
                 >
                   Dashboard
                 </Link>
@@ -73,13 +80,13 @@ export function LandingPage() {
                 <>
                   <Link
                     to="/login"
-                    className="rounded-lg px-3.5 py-2 font-sans text-sm font-medium text-text-sub transition-colors duration-150 hover:bg-surface-2 hover:text-text"
+                    className="whitespace-nowrap rounded-sm px-2 py-2 font-mono text-sm font-medium text-text-sub transition-colors duration-150 hover:bg-surface-2 hover:text-text sm:px-3.5"
                   >
                     Sign in
                   </Link>
                   <Link
                     to="/register"
-                    className="rounded-lg bg-accent px-3.5 py-2 font-sans text-sm font-medium text-accent-contrast transition hover:brightness-110"
+                    className="whitespace-nowrap rounded-sm bg-accent px-2.5 py-2 font-mono text-sm font-medium text-accent-contrast transition hover:brightness-110 sm:px-3.5"
                   >
                     Create account
                   </Link>
@@ -93,59 +100,60 @@ export function LandingPage() {
       <Container>
         <section className="grid gap-10 py-16 lg:grid-cols-[1fr_1fr] lg:items-center lg:py-24">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 font-mono text-[0.7rem] uppercase tracking-widest text-text-sub">
-              <span className="h-1.5 w-1.5 rounded-full bg-success animate-pulseDot" />
-              Public check now, saved monitors after sign-in
-            </span>
-            <h1 className="mt-6 max-w-xl font-sans text-5xl font-extrabold leading-[1.05] tracking-tight text-text sm:text-6xl">
+            <StatusTag tone="success" active bare label="Public check now, saved monitors after sign-in" />
+            <h1 className="mt-6 max-w-xl font-mono text-5xl font-extrabold leading-[1.05] tracking-tight text-text sm:text-6xl">
               Know if a service is alive{' '}
               <span className="text-accent">before your users do.</span>
             </h1>
-            <p className="mt-6 max-w-lg font-sans text-base leading-7 text-text-sub">
+            <p className="mt-6 max-w-lg font-mono text-base leading-7 text-text-sub">
               Probey checks websites and APIs, tracks uptime and latency, and keeps probe history
               tidy enough to scan when something starts acting strange.
             </p>
             <div className="mt-10 grid max-w-xl gap-3 sm:grid-cols-3">
+              <button
+                type="button"
+                onClick={focusQuickCheck}
+                className="flex items-center gap-3 border border-border bg-surface p-4 text-left transition-colors hover:border-accent/50"
+              >
+                <span className="font-mono text-xl text-accent">01</span>
+                <span className="h-8 w-px bg-border" aria-hidden="true" />
+                <span className="font-mono text-xs uppercase tracking-wide text-text">Run a quick check</span>
+              </button>
               {[
-                ['01', 'Run a quick check'],
                 ['02', 'Save monitors'],
                 ['03', 'Review probe history'],
               ].map(([step, label]) => (
-                <div
-                  key={step}
-                  className="rounded-xl border border-border bg-surface p-4 transition-colors hover:border-text-sub/40"
-                >
-                  <div className="font-mono text-[0.65rem] text-accent">{step}</div>
-                  <div className="mt-2 font-sans text-sm font-medium text-text">{label}</div>
+                <div key={step} className="flex items-center gap-3 border border-border bg-surface p-4">
+                  <span className="font-mono text-xl text-muted">{step}</span>
+                  <span className="h-8 w-px bg-border" aria-hidden="true" />
+                  <span className="font-mono text-xs uppercase tracking-wide text-text-sub">{label}</span>
                 </div>
               ))}
             </div>
           </div>
 
           <section
-            className="rounded-2xl border border-border bg-surface shadow-card"
+            className="rounded-none border border-border bg-surface"
             aria-labelledby="quick-check"
           >
             <div className="border-b border-border p-5">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <h2 id="quick-check" className="font-sans text-sm font-semibold text-text">
+                  <h2 id="quick-check" className="font-mono text-sm font-semibold text-text">
                     Quick Check
                   </h2>
-                  <p className="mt-2 max-w-md font-sans text-sm leading-6 text-text-sub">
+                  <p className="mt-2 max-w-md font-mono text-sm leading-6 text-text-sub">
                     Try any URL or domain once. Nothing gets saved until you sign in.
                   </p>
                 </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-success/20 bg-success/10 px-2.5 py-1 font-mono text-[0.62rem] uppercase tracking-widest text-success">
-                  <span className="h-1.5 w-1.5 rounded-full bg-current" />
-                  Live
-                </span>
+                <StatusTag tone="success" label="Live" />
               </div>
             </div>
 
             <form onSubmit={onSubmit} className="grid gap-4 p-5">
               <label className="grid gap-2">
                 <input
+                  ref={urlInputRef}
                   value={url}
                   onChange={(event) => {
                     setUrl(event.target.value);
@@ -154,15 +162,15 @@ export function LandingPage() {
                   placeholder="https://google.com or google.com or google"
                   aria-describedby="quick-check-hint quick-check-validation"
                   aria-invalid={Boolean(validationMessage && url.length > 0)}
-                  className={`w-full rounded-lg border bg-bg px-3.5 py-2.5 font-mono text-sm text-text placeholder:text-text-sub/60 focus:outline-none focus:ring-2 focus:ring-accent/40 ${
+                  className={`w-full rounded-sm border bg-bg px-3.5 py-2.5 font-mono text-sm text-text placeholder:text-text-sub/60 focus:outline-none focus:ring-1 focus:ring-accent ${
                     validationMessage && url.length > 0 ? 'border-danger/50' : 'border-border'
                   }`}
                 />
-                <span id="quick-check-hint" className="font-sans text-xs text-muted">
+                <span id="quick-check-hint" className="font-mono text-xs text-muted">
                   Enter a full URL or domain. We'll handle the rest.
                 </span>
                 {validationMessage && url.length > 0 ? (
-                  <span id="quick-check-validation" className="font-sans text-xs text-danger">
+                  <span id="quick-check-validation" className="font-mono text-xs text-danger">
                     {validationMessage}
                   </span>
                 ) : null}
@@ -178,7 +186,7 @@ export function LandingPage() {
                       setError('');
                       setResult(null);
                     }}
-                    className="rounded-full border border-border px-3 py-1 font-mono text-xs text-text-sub transition-colors duration-150 hover:border-text-sub/50 hover:text-text"
+                    className="rounded-sm border border-border px-3 py-1 font-mono text-xs text-text-sub transition-colors duration-150 hover:border-accent/50 hover:text-text"
                   >
                     {example}
                   </button>
@@ -186,9 +194,28 @@ export function LandingPage() {
               </div>
 
               <div className="flex items-center justify-between gap-4 border-t border-border pt-4">
-                <p className="font-mono text-[0.68rem] uppercase tracking-widest text-muted">
-                  {checking ? 'Probe in progress' : result ? 'Latest result' : 'Ready to probe'}
-                </p>
+                <div className="flex items-center gap-3">
+                  <p className="font-mono text-[0.68rem] uppercase tracking-widest text-muted">
+                    {checking ? (
+                      'Probe in progress'
+                    ) : result ? (
+                      'Latest result'
+                    ) : (
+                      <>
+                        Ready to probe
+                        <span
+                          className="ml-0.5 inline-block h-[0.9em] w-[0.45em] translate-y-[0.15em] bg-accent animate-blink"
+                          aria-hidden="true"
+                        />
+                      </>
+                    )}
+                  </p>
+                  {checking ? (
+                    <span className="relative h-1 w-16 overflow-hidden bg-border" aria-hidden="true">
+                      <span className="absolute inset-y-0 w-1/4 bg-accent animate-sweep" />
+                    </span>
+                  ) : null}
+                </div>
                 <Button type="submit" disabled={!canSubmit}>
                   {checking ? 'Checking' : 'Run check'}
                 </Button>
@@ -196,7 +223,7 @@ export function LandingPage() {
             </form>
 
             {error ? (
-              <div className="border-t border-border bg-danger/5 p-4 font-sans text-sm text-danger">
+              <div className="border-t border-border bg-danger/5 p-4 font-mono text-sm text-danger">
                 {error}
               </div>
             ) : null}
@@ -246,16 +273,27 @@ export function LandingPage() {
           {features.map(([label, detail]) => (
             <div
               key={label}
-              className="rounded-xl border border-border bg-surface p-5 transition-colors hover:border-text-sub/40"
+              className="rounded-sm border border-border bg-surface p-5 transition-colors hover:border-accent/50"
             >
               <div className="font-mono text-[0.68rem] uppercase tracking-widest text-accent">
                 {label}
               </div>
-              <p className="mt-3 font-sans text-sm leading-6 text-text-sub">{detail}</p>
+              <p className="mt-3 font-mono text-sm leading-6 text-text-sub">{detail}</p>
             </div>
           ))}
         </section>
       </Container>
+
+      <footer className="border-t-2 border-border-strong bg-bg">
+        <Container>
+          <div className="flex flex-col gap-3 py-8 sm:flex-row sm:items-center sm:justify-between">
+            <div className="font-mono text-xs uppercase tracking-widest text-muted">
+              Probey <span className="mx-1 text-border-strong">|</span> Website &amp; API uptime monitoring.
+            </div>
+            <span className="font-mono text-xs text-muted">&copy; {new Date().getFullYear()} Probey</span>
+          </div>
+        </Container>
+      </footer>
     </main>
   );
 }
