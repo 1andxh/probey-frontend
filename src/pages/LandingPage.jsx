@@ -1,299 +1,216 @@
-﻿import { useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api/client.js';
-import { Button } from '../components/ui/Button.jsx';
-import { StatusTag } from '../components/ui/Badge.jsx';
-import { Container } from '../components/layout/Container.jsx';
-import { Logo } from '../components/layout/Logo.jsx';
+import { HistoryPreview } from '../components/landing/HistoryPreview.jsx';
+import { MonitorsPreview } from '../components/landing/MonitorsPreview.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
+import { joinUrl, normalizeUrl } from '../lib/normalizeUrl.js';
+import './landing.css';
 
-function formatLatency(value) {
-  return value == null ? '-' : `${Math.round(Number(value))}ms`;
+const reasons = {
+  200: 'OK',
+  201: 'Created',
+  202: 'Accepted',
+  204: 'No Content',
+  301: 'Moved Permanently',
+  302: 'Found',
+  303: 'See Other',
+  304: 'Not Modified',
+  307: 'Temporary Redirect',
+  308: 'Permanent Redirect',
+  400: 'Bad Request',
+  401: 'Unauthorized',
+  403: 'Forbidden',
+  404: 'Not Found',
+  405: 'Method Not Allowed',
+  406: 'Not Acceptable',
+  410: 'Gone',
+  429: 'Too Many Requests',
+  500: 'Internal Server Error',
+  501: 'Not Implemented',
+  502: 'Bad Gateway',
+  503: 'Service Unavailable',
+  504: 'Gateway Timeout',
+};
+
+function headline(result) {
+  if (result.status_code == null) return 'No response';
+  return `${result.status_code} ${reasons[result.status_code] ?? ''}`.trim();
 }
 
-const quickExamples = ['google', 'github.com', 'https://openai.com'];
+/** Says what an address will become, highlighting the parts Probey adds. */
+function Hint({ url }) {
+  if (/\s/.test(url.trim())) return "Web addresses can't contain spaces.";
 
-const features = [
-  ['Saved monitors', 'Create ongoing checks for each user account.'],
-  ['Probe history', 'Inspect recent results, latency, uptime, and failures.'],
-  ['Admin oversight', 'Review users, monitor counts, and platform health.'],
-];
+  const parts = normalizeUrl(url);
+  if (!parts) {
+    return (
+      <>
+        Just type a name. We'll add <em>https://</em> and <em>.com</em> for you.
+      </>
+    );
+  }
+  return (
+    <>
+      Will check <em>{parts.addedProtocol}</em>
+      {parts.protocol}
+      {parts.host}
+      <em>{parts.addedSuffix}</em>
+      {parts.rest}
+    </>
+  );
+}
+
+function ResultDetails({ result, checkedAt }) {
+  const answered = result.status_code != null;
+  return (
+    <dl className="nw-result">
+      <div>
+        <dt>Status</dt>
+        <dd className={result.is_up ? 'nw-good' : 'nw-bad'}>{result.is_up ? 'Up' : 'Down'}</dd>
+      </div>
+      <div>
+        <dt>{answered ? 'Response time' : 'Error'}</dt>
+        <dd className={answered ? undefined : 'nw-bad'}>
+          {answered
+            ? `${Math.round(Number(result.latency_ms)).toLocaleString('en')} ms`
+            : result.error?.replace(/^\[Errno -?\d+\]\s*/, '') || 'Connection failed'}
+        </dd>
+      </div>
+      <div>
+        <dt>Checked at</dt>
+        <dd>{checkedAt.toISOString().slice(11, 19)} UTC</dd>
+      </div>
+    </dl>
+  );
+}
 
 export function LandingPage() {
   const { isAuthenticated } = useAuth();
   const [url, setUrl] = useState('');
-  const [result, setResult] = useState(null);
-  const [error, setError] = useState('');
-  const [checking, setChecking] = useState(false);
-  const trimmedUrl = url.trim();
-  const hasSpaces = /\s/.test(url);
-  const validationMessage =
-    trimmedUrl.length === 0
-      ? 'Enter a URL or domain to run a quick check.'
-      : hasSpaces
-        ? 'URLs cannot contain spaces.'
-        : '';
-  const canSubmit = !checking && !validationMessage;
-  const urlInputRef = useRef(null);
+  // idle, checking, done (with result) or failed (with message)
+  const [check, setCheck] = useState({ state: 'idle' });
+  const inputRef = useRef(null);
+  const checking = check.state === 'checking';
 
-  function focusQuickCheck() {
-    urlInputRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    urlInputRef.current?.focus();
-  }
-
-  async function onSubmit(event) {
+  async function runCheck(event) {
     event.preventDefault();
-    if (!canSubmit) {
-      setResult(null);
+    if (checking) return;
+
+    const parts = normalizeUrl(url);
+    if (!parts || /\s/.test(url.trim())) {
+      inputRef.current?.focus();
       return;
     }
 
-    setChecking(true);
-    setError('');
-    setResult(null);
+    setCheck({ state: 'checking', url: joinUrl(parts) });
     try {
-      const data = await api.quickCheck({ url: trimmedUrl });
-      setResult(data);
-    } catch (requestError) {
-      console.error(requestError);
-      setError(requestError.message);
-    } finally {
-      setChecking(false);
+      const result = await api.quickCheck({ url: url.trim() });
+      setCheck({ state: 'done', url: result.url, result, checkedAt: new Date() });
+    } catch (error) {
+      console.error(error);
+      setCheck({ state: 'failed', message: error.message });
     }
   }
 
   return (
-    <main className="min-h-screen">
-      <header className="border-b-2 border-border-strong bg-bg">
-        <Container>
-          <div className="flex h-16 items-center justify-between gap-4">
-            <Logo />
-            <div className="flex items-center gap-1 sm:gap-2">
-              {isAuthenticated ? (
-                <Link
-                  to="/dashboard"
-                  className="whitespace-nowrap rounded-sm bg-accent px-2.5 py-2 font-mono text-sm font-medium text-accent-contrast transition hover:brightness-110 sm:px-3.5"
-                >
-                  Dashboard
-                </Link>
-              ) : (
-                <>
-                  <Link
-                    to="/login"
-                    className="whitespace-nowrap rounded-sm px-2 py-2 font-mono text-sm font-medium text-text-sub transition-colors duration-150 hover:bg-surface-2 hover:text-text sm:px-3.5"
-                  >
-                    Sign in
-                  </Link>
-                  <Link
-                    to="/register"
-                    className="whitespace-nowrap rounded-sm bg-accent px-2.5 py-2 font-mono text-sm font-medium text-accent-contrast transition hover:brightness-110 sm:px-3.5"
-                  >
-                    Create account
-                  </Link>
-                </>
-              )}
-            </div>
-          </div>
-        </Container>
-      </header>
+    <div className="nw">
+      <div className="nw-hero">
+        <header className="nw-wrap nw-top">
+          <Link to="/" className="nw-brand">
+            Probey
+          </Link>
+          <nav aria-label="Account">
+            {isAuthenticated ? (
+              <Link to="/dashboard">Dashboard</Link>
+            ) : (
+              <>
+                <Link to="/login">Sign in</Link>
+                <Link to="/register">Create account</Link>
+              </>
+            )}
+          </nav>
+        </header>
 
-      <Container>
-        <section className="grid gap-10 py-16 lg:grid-cols-[1fr_1fr] lg:items-center lg:py-24">
-          <div>
-            <StatusTag tone="success" active bare label="Public check now, saved monitors after sign-in" />
-            <h1 className="mt-6 max-w-xl font-mono text-5xl font-extrabold leading-[1.05] tracking-tight text-text sm:text-6xl">
-              Know if a service is alive{' '}
-              <span className="text-accent">before your users do.</span>
-            </h1>
-            <p className="mt-6 max-w-lg font-mono text-base leading-7 text-text-sub">
-              Probey checks websites and APIs, tracks uptime and latency, and keeps probe history
-              tidy enough to scan when something starts acting strange.
-            </p>
-            <div className="mt-10 grid max-w-xl gap-3 sm:grid-cols-3">
-              <button
-                type="button"
-                onClick={focusQuickCheck}
-                className="flex items-center gap-3 border border-border bg-surface p-4 text-left transition-colors hover:border-accent/50"
-              >
-                <span className="font-mono text-xl text-accent">01</span>
-                <span className="h-8 w-px bg-border" aria-hidden="true" />
-                <span className="font-mono text-xs uppercase tracking-wide text-text">Run a quick check</span>
-              </button>
-              {[
-                ['02', 'Save monitors'],
-                ['03', 'Review probe history'],
-              ].map(([step, label]) => (
-                <div key={step} className="flex items-center gap-3 border border-border bg-surface p-4">
-                  <span className="font-mono text-xl text-muted">{step}</span>
-                  <span className="h-8 w-px bg-border" aria-hidden="true" />
-                  <span className="font-mono text-xs uppercase tracking-wide text-text-sub">{label}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <section
-            className="rounded-none border border-border bg-surface"
-            aria-labelledby="quick-check"
-          >
-            <div className="border-b border-border p-5">
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <h2 id="quick-check" className="font-mono text-sm font-semibold text-text">
-                    Quick Check
-                  </h2>
-                  <p className="mt-2 max-w-md font-mono text-sm leading-6 text-text-sub">
-                    Try any URL or domain once. Nothing gets saved until you sign in.
-                  </p>
-                </div>
-                <StatusTag tone="success" label="Live" />
+        <main className="nw-wrap nw-main">
+          <div className="nw-say">
+            {/* The intro keeps its space during a check, so the form below doesn't move. */}
+            <div className="nw-headline">
+              <div className={check.url ? 'is-hidden' : undefined}>
+                <h1>See when your site goes dark.</h1>
+                <p>Probey monitors websites and APIs, recording the status and response time of every check.</p>
+              </div>
+              <div role="status">
+                {check.url ? (
+                  <>
+                    <h1>{checking ? 'Checking…' : headline(check.result)}</h1>
+                    <p>GET {check.url}</p>
+                  </>
+                ) : null}
               </div>
             </div>
 
-            <form onSubmit={onSubmit} className="grid gap-4 p-5">
-              <label className="grid gap-2">
+            <form onSubmit={runCheck} noValidate>
+              <label htmlFor="quick-check">
+                Quick check <span>No account needed</span>
+              </label>
+              <div className="nw-field">
                 <input
-                  ref={urlInputRef}
+                  id="quick-check"
+                  ref={inputRef}
                   value={url}
                   onChange={(event) => {
                     setUrl(event.target.value);
-                    setError('');
+                    setCheck({ state: 'idle' });
                   }}
-                  placeholder="https://google.com or google.com or google"
-                  aria-describedby="quick-check-hint quick-check-validation"
-                  aria-invalid={Boolean(validationMessage && url.length > 0)}
-                  className={`w-full rounded-sm border bg-bg px-3.5 py-2.5 font-mono text-sm text-text placeholder:text-text-sub/60 focus:outline-none focus:ring-1 focus:ring-accent ${
-                    validationMessage && url.length > 0 ? 'border-danger/50' : 'border-border'
-                  }`}
+                  readOnly={checking}
+                  inputMode="url"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  autoComplete="off"
+                  spellCheck={false}
+                  placeholder="Try github"
+                  aria-describedby="quick-check-hint"
                 />
-                <span id="quick-check-hint" className="font-mono text-xs text-muted">
-                  Enter a full URL or domain. We'll handle the rest.
-                </span>
-                {validationMessage && url.length > 0 ? (
-                  <span id="quick-check-validation" className="font-mono text-xs text-danger">
-                    {validationMessage}
-                  </span>
-                ) : null}
-              </label>
-
-              <div className="flex flex-wrap gap-2">
-                {quickExamples.map((example) => (
-                  <button
-                    key={example}
-                    type="button"
-                    onClick={() => {
-                      setUrl(example);
-                      setError('');
-                      setResult(null);
-                    }}
-                    className="rounded-sm border border-border px-3 py-1 font-mono text-xs text-text-sub transition-colors duration-150 hover:border-accent/50 hover:text-text"
-                  >
-                    {example}
-                  </button>
-                ))}
-              </div>
-
-              <div className="flex items-center justify-between gap-4 border-t border-border pt-4">
-                <div className="flex items-center gap-3">
-                  <p className="font-mono text-[0.68rem] uppercase tracking-widest text-muted">
-                    {checking ? (
-                      'Probe in progress'
-                    ) : result ? (
-                      'Latest result'
-                    ) : (
-                      <>
-                        Ready to probe
-                        <span
-                          className="ml-0.5 inline-block h-[0.9em] w-[0.45em] translate-y-[0.15em] bg-accent animate-blink"
-                          aria-hidden="true"
-                        />
-                      </>
-                    )}
-                  </p>
-                  {checking ? (
-                    <span className="relative h-1 w-16 overflow-hidden bg-border" aria-hidden="true">
-                      <span className="absolute inset-y-0 w-1/4 bg-accent animate-sweep" />
-                    </span>
-                  ) : null}
-                </div>
-                <Button type="submit" disabled={!canSubmit}>
+                <button type="submit" aria-disabled={checking}>
                   {checking ? 'Checking' : 'Run check'}
-                </Button>
+                </button>
               </div>
+              <p className="nw-hint" id="quick-check-hint">
+                {check.state === 'failed' ? <span role="alert">{check.message}</span> : <Hint url={url} />}
+              </p>
             </form>
 
-            {error ? (
-              <div className="border-t border-border bg-danger/5 p-4 font-mono text-sm text-danger">
-                {error}
-              </div>
-            ) : null}
-
-            {result ? (
-              <div className="grid gap-px border-t border-border bg-border sm:grid-cols-3">
-                <div className="bg-surface p-4">
-                  <div className="font-mono text-[0.62rem] uppercase tracking-widest text-muted">
-                    Status
-                  </div>
-                  <div
-                    className={`mt-2 text-lg font-semibold ${result.is_up ? 'text-success' : 'text-danger'}`}
-                  >
-                    {result.is_up ? 'Up' : 'Down'}
-                  </div>
-                </div>
-                <div className="bg-surface p-4">
-                  <div className="font-mono text-[0.62rem] uppercase tracking-widest text-muted">
-                    Latency
-                  </div>
-                  <div className="mt-2 text-lg font-semibold text-text">
-                    {formatLatency(result.latency_ms)}
-                  </div>
-                </div>
-                <div className="bg-surface p-4">
-                  <div className="font-mono text-[0.62rem] uppercase tracking-widest text-muted">
-                    HTTP
-                  </div>
-                  <div className="mt-2 text-lg font-semibold text-text">
-                    {result.status_code ?? '-'}
-                  </div>
-                </div>
-                <div className="bg-surface p-4 sm:col-span-3">
-                  <div className="break-all font-mono text-xs text-text-sub">{result.url}</div>
-                  {result.error || result.error_message ? (
-                    <div className="mt-2 font-mono text-xs text-danger">
-                      {result.error ?? result.error_message}
-                    </div>
-                  ) : null}
-                </div>
-              </div>
-            ) : null}
-          </section>
-        </section>
-
-        <section className="grid gap-4 pb-20 md:grid-cols-3">
-          {features.map(([label, detail]) => (
-            <div
-              key={label}
-              className="rounded-sm border border-border bg-surface p-5 transition-colors hover:border-accent/50"
-            >
-              <div className="font-mono text-[0.68rem] uppercase tracking-widest text-accent">
-                {label}
-              </div>
-              <p className="mt-3 font-mono text-sm leading-6 text-text-sub">{detail}</p>
+            <div className="nw-outcome">
+              {check.state === 'done' ? (
+                <>
+                  <ResultDetails result={check.result} checkedAt={check.checkedAt} />
+                  <Link to={isAuthenticated ? '/dashboard' : '/register'}>
+                    {isAuthenticated ? 'Monitor it from your dashboard' : 'Create an account to keep monitoring it'}
+                  </Link>
+                </>
+              ) : null}
             </div>
-          ))}
-        </section>
-      </Container>
-
-      <footer className="border-t-2 border-border-strong bg-bg">
-        <Container>
-          <div className="flex flex-col gap-3 py-8 sm:flex-row sm:items-center sm:justify-between">
-            <div className="font-mono text-xs uppercase tracking-widest text-muted">
-              Probey <span className="mx-1 text-border-strong">|</span> Website &amp; API uptime monitoring.
-            </div>
-            <span className="font-mono text-xs text-muted">&copy; {new Date().getFullYear()} Probey</span>
           </div>
-        </Container>
-      </footer>
-    </main>
+
+          <HistoryPreview />
+        </main>
+      </div>
+
+      <section className="nw-log">
+        <div className="nw-wrap">
+          <h2>Every check, on record.</h2>
+          <p>Each block is one check. Brighter blocks are faster responses, and outlined blocks are failed checks.</p>
+          <MonitorsPreview />
+          <p>
+            Sample data. A check fails if there's no response within 5 seconds or the status is 400 or above.
+          </p>
+          <Link to={isAuthenticated ? '/dashboard' : '/register'} className="nw-button">
+            {isAuthenticated ? 'Open your dashboard' : 'Create account'}
+          </Link>
+          <footer>&copy; {new Date().getFullYear()} Probey</footer>
+        </div>
+      </section>
+    </div>
   );
 }
