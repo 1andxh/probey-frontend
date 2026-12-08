@@ -1,3 +1,5 @@
+import { createChallenge, takeVerifier } from '../lib/googleSignIn.js';
+
 const CONFIGURED_BASE = import.meta.env.VITE_API_URL?.trim();
 const BASE =
   CONFIGURED_BASE || (import.meta.env.DEV ? '' : 'https://pulse-vlkw.onrender.com');
@@ -195,8 +197,18 @@ async function logout() {
   }
 }
 
-function completeOAuthCallback({ accessToken, refreshToken }) {
-  setTokens({ accessToken, refreshToken });
+async function startGoogle() {
+  redirect(`/auth/google?challenge=${await createChallenge()}`);
+}
+
+async function completeGoogle(code) {
+  const verifier = takeVerifier();
+  if (!code || !verifier) {
+    throw new Error('Please start signing in with Google again.');
+  }
+  return persistAuthResponse(
+    await req('POST', '/auth/google/exchange', { code, verifier }, { auth: false }),
+  );
 }
 
 function clearSession() {
@@ -213,10 +225,10 @@ export const api = {
     login,
     register,
     logout,
-    completeOAuthCallback,
+    completeGoogle,
     clearSession,
     hasAccessToken: () => Boolean(getAccessToken()),
-    googleStart: () => redirect('/auth/google'),
+    googleStart: startGoogle,
   },
   quickCheck: (body) => req('GET', `/quick-check?url=${encodeURIComponent(body.url)}`, null, { auth: false }),
   userStats: () => req('GET', '/monitors/stats'),

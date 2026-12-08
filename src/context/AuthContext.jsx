@@ -31,27 +31,17 @@ export function AuthProvider({ children }) {
   }, []);
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const accessToken = params.get('access_token');
-    const refreshToken = params.get('refresh_token');
-
-    if (accessToken) {
-      api.auth.completeOAuthCallback({ accessToken, refreshToken });
-      params.delete('access_token');
-      params.delete('refresh_token');
-      const query = params.toString();
-      window.history.replaceState(
-        null,
-        '',
-        `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`,
-      );
-    }
-
     loadUser();
   }, [loadUser]);
 
   const login = useCallback(async (body) => {
     const profile = await api.auth.login(body);
+    setUser(profile);
+    return profile;
+  }, []);
+
+  const loginWithGoogle = useCallback(async (code) => {
+    const profile = await api.auth.completeGoogle(code);
     setUser(profile);
     return profile;
   }, []);
@@ -83,11 +73,12 @@ export function AuthProvider({ children }) {
       isAdmin: user?.role === 'admin',
       loadUser,
       login,
+      loginWithGoogle,
       register,
       logout,
       clearSession,
     }),
-    [user, loading, loadUser, login, register, logout, clearSession],
+    [user, loading, loadUser, login, loginWithGoogle, register, logout, clearSession],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
