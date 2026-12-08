@@ -5,6 +5,7 @@ import { HistoryPreview } from '../components/landing/HistoryPreview.jsx';
 import { MonitorsPreview } from '../components/landing/MonitorsPreview.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { joinUrl, normalizeUrl } from '../lib/normalizeUrl.js';
+import '../styles/nightWatch.css';
 import './landing.css';
 
 const reasons = {

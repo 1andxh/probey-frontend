@@ -1,8 +1,9 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../api/client.js';
-import { Button } from '../components/ui/Button.jsx';
-import { AuthShell, authInputClass } from '../components/layout/AuthShell.jsx';
+import { AuthShell } from '../components/layout/AuthShell.jsx';
+import { AuthField, AuthSubmit } from '../components/ui/AuthField.jsx';
+import { GoogleIcon } from '../components/ui/GoogleIcon.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 
 export function LoginPage() {
@@ -36,73 +37,57 @@ export function LoginPage() {
   }
 
   return (
-    <AuthShell title="Sign in">
+    <AuthShell
+      title="Sign in to Probey"
+      footer={
+        <>
+          New to Probey? <Link to="/register">Create an account</Link>
+        </>
+      }
+    >
       {verified ? (
-        <p className="mt-4 rounded-sm border border-success/20 bg-success/10 p-3 font-mono text-sm text-success">
-          {verified === 'already' ? 'Email already verified.' : 'Email verified. You can now sign in.'}
+        <p role="status" className="nw-notice">
+          {verified === 'already'
+            ? 'Email already verified.'
+            : 'Email verified. You can now sign in.'}
         </p>
       ) : null}
       {reset === 'success' ? (
-        <p className="mt-4 rounded-sm border border-success/20 bg-success/10 p-3 font-mono text-sm text-success">
+        <p role="status" className="nw-notice">
           Password reset successful. Sign in with your new password.
         </p>
       ) : null}
       {registered === 'verify' ? (
-        <p className="mt-4 rounded-sm border border-border bg-bg p-3 font-mono text-sm text-text-sub">
+        <p role="status" className="nw-notice">
           Account created. Check your email for the verification link before continuing.
         </p>
       ) : null}
-      <form onSubmit={onSubmit} className="mt-5 grid gap-4">
-        <label className="grid gap-2">
-          <span className="font-mono text-[0.65rem] uppercase tracking-widest text-muted">
-            Email
-          </span>
-          <input
-            value={form.email}
-            onChange={(event) => setForm((current) => ({ ...current, email: event.target.value }))}
-            type="email"
-            autoComplete="email"
-            required
-            className={authInputClass}
-          />
-        </label>
-        <label className="grid gap-2">
-          <span className="font-mono text-[0.65rem] uppercase tracking-widest text-muted">
-            Password
-          </span>
-          <input
-            value={form.password}
-            onChange={(event) =>
-              setForm((current) => ({ ...current, password: event.target.value }))
-            }
-            type="password"
-            autoComplete="current-password"
-            required
-            className={authInputClass}
-          />
-        </label>
-        {error ? <p className="font-mono text-sm text-danger">{error}</p> : null}
-        <Link to="/forgot-password" className="font-mono text-xs text-text-sub underline underline-offset-4 hover:text-text">
-          Forgot password?
-        </Link>
-        <Button type="submit" disabled={submitting} className="w-full">
-          {submitting ? 'Signing in' : 'Sign in'}
-        </Button>
+      <form onSubmit={onSubmit}>
+        <AuthField
+          label="Email"
+          value={form.email}
+          onChange={(event) => setForm((current) => ({ ...current, email: event.target.value }))}
+          type="email"
+          autoComplete="email"
+        />
+        <AuthField
+          label="Password"
+          value={form.password}
+          onChange={(event) => setForm((current) => ({ ...current, password: event.target.value }))}
+          type="password"
+          autoComplete="current-password"
+          action={<Link to="/forgot-password">Forgot password?</Link>}
+        />
+        {error ? <p role="alert">{error}</p> : null}
+        <AuthSubmit submitting={submitting} busyLabel="Signing in…">
+          Sign in
+        </AuthSubmit>
       </form>
-      <Button
-        type="button"
-        variant="outline"
-        className="mt-4 w-full"
-        onClick={api.auth.googleStart}
-      >
+      <div className="nw-auth-or">or</div>
+      <button type="button" className="nw-button is-quiet" onClick={api.auth.googleStart}>
+        <GoogleIcon />
         Continue with Google
-      </Button>
-      <p className="mt-6 font-mono text-sm text-text-sub">
-        New to Probey?{' '}
-        <Link to="/register" className="font-medium text-accent hover:underline underline-offset-4">
-          Create an account
-        </Link>
-      </p>
+      </button>
     </AuthShell>
   );
 }
