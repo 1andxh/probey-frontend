@@ -213,9 +213,25 @@ export function LandingPage() {
           <Link to={isAuthenticated ? '/dashboard' : '/register'} className="nw-button">
             {isAuthenticated ? 'Open your dashboard' : 'Create account'}
           </Link>
-          <footer>&copy; {new Date().getFullYear()} Probey</footer>
         </div>
       </section>
+
+      <footer className="nw-footer">
+        <div className="nw-wrap">
+          <p>&copy; {new Date().getFullYear()} Probey</p>
+          <nav aria-label="Footer">
+            <a href="#quick-check">Quick check</a>
+            {isAuthenticated ? (
+              <Link to="/dashboard">Dashboard</Link>
+            ) : (
+              <>
+                <Link to="/login">Sign in</Link>
+                <Link to="/register">Create account</Link>
+              </>
+            )}
+          </nav>
+        </div>
+      </footer>
     </div>
   );
 }
