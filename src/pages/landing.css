@@ -60,8 +60,8 @@
 .nw-stats { display: flex; gap: 44px; margin-top: 20px; }
 .nw-stats dd { font: 300 29px/1.2 var(--slab); }
 .nw-chart { display: flex; align-items: flex-end; gap: 3px; height: 112px; margin-top: 20px; }
-.nw-chart i { flex: 1; background: var(--lamp); border-radius: 2px 2px 0 0; }
-.nw-chart .is-failed { height: 100%; background: none; box-shadow: inset 0 0 0 2px var(--red); }
+.nw-chart i { flex: 1; background: var(--up); border-radius: 2px 2px 0 0; }
+.nw-chart .is-failed { height: 100%; background: var(--red); }
 .nw-axis { display: flex; justify-content: space-between; margin-top: 6px; color: var(--soft); font-size: 14px; }
 .nw-panel table { width: 100%; margin-top: 14px; font-size: 16px; font-variant-numeric: tabular-nums; }
 .nw-panel th { color: var(--soft); font-size: 15px; font-weight: 400; text-align: left; }
@@ -105,7 +105,8 @@
   .nw-monitors thead th:nth-child(2) { display: none; }
   .nw-monitors td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
   .nw-blocks { grid-template-columns: repeat(16, 1fr); }
-  .nw-blocks i { height: 38px; }
+  .nw-blocks i { height: 28px; }
+  .nw-blocks .is-failed { height: 38px; }
 }
 
 /* On short laptop screens the history is trimmed, so the next heading still shows. */

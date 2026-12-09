@@ -6,6 +6,7 @@
   --soft: #c0ccf1;
   --lamp: #ffcf4a;
   --green: #a5e3b8;
+  --up: #4fd08a;
   --red: #f0503a;
   --red-text: #ff9c8b;
   --slab: 'Hepta Slab', Rockwell, Georgia, serif;
@@ -32,8 +33,8 @@
 }
 .nw-button { display: inline-flex; align-items: center; min-height: 52px; justify-content: center; padding: 8px 26px; }
 .nw-field button:active, .nw-button:active { transform: scale(0.97); }
-.nw-blocks i { height: 52px; background: var(--block); border-radius: 3px; }
-.nw-blocks .is-failed { background: none; box-shadow: inset 0 0 0 2px var(--red); }
+.nw-blocks i { align-self: end; height: 38px; background: var(--up); border-radius: 3px; }
+.nw-blocks .is-failed { height: 52px; background: var(--red); }
 
 .nw-loading { display: grid; place-items: center; min-height: 100svh; }
 

@@ -201,7 +201,7 @@ export function LandingPage() {
       <section className="nw-log">
         <div className="nw-wrap">
           <h2>Every check, on record.</h2>
-          <p>Each block is one check. Brighter blocks are faster responses, and outlined blocks are failed checks.</p>
+          <p>Each block is one check. Brighter green is a faster response, and red is a failed check.</p>
           <MonitorsPreview />
           <p>
             Sample data. A check fails if there's no response within 5 seconds or the status is 400 or above.

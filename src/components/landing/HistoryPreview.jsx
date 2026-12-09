@@ -53,7 +53,7 @@ export function HistoryPreview() {
               latency == null ? (
                 <i key={i} className="is-failed" />
               ) : (
-                <i key={i} style={{ height: `${(latency / slowest) * 100}%` }} />
+                <i key={i} style={{ height: `${(latency / slowest) * 80}%` }} />
               ),
             )}
           </div>
