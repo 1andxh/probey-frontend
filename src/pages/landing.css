@@ -3,8 +3,22 @@
 /* ─── Hero ─────────────────────────────────────────────── */
 /* Stops short of the fold, so the next section's heading shows there's more below. */
 .nw-hero { display: flex; flex-direction: column; min-height: max(100svh - 136px, 600px); background: linear-gradient(#182968, #2a4496); }
-.nw-top nav { display: flex; gap: 26px; }
-.nw-top nav a, .nw-outcome a {
+.nw-hero nav { display: flex; gap: 10px; }
+.nw-hero nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 18px;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px #8fa0de;
+  font-size: 17px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+.nw-hero nav .is-solid { background: var(--mint); box-shadow: none; color: var(--deep); }
+.nw-hero nav a:active { transform: scale(0.97); }
+.nw-outcome a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -84,8 +98,14 @@
 .nw-log .nw-button { margin-top: 36px; }
 .nw-log footer { margin-top: 88px; color: var(--soft); font-size: 15px; }
 
+@media (hover: hover) and (pointer: fine) {
+  .nw-hero nav a:hover { background: var(--mint); box-shadow: inset 0 0 0 1px var(--mint); color: var(--deep); }
+  .nw-hero nav .is-solid:hover { background: var(--lamp); box-shadow: none; }
+}
+
 @media (max-width: 800px) {
-  .nw-top nav { gap: 16px; }
+  .nw-hero nav { gap: 8px; }
+  .nw-hero nav a { padding-inline: 12px; font-size: 16px; }
   .nw-main { grid-template-columns: minmax(0, 1fr); gap: 10px; padding-block: 10px 48px; }
   .nw-headline p { margin-top: 14px; font-size: 18px; }
   .nw-hero form { margin-top: 22px; }
@@ -107,6 +127,11 @@
   .nw-blocks { grid-template-columns: repeat(16, 1fr); }
   .nw-blocks i { height: 28px; }
   .nw-blocks .is-failed { height: 38px; }
+}
+
+@media (max-width: 360px) {
+  .nw-hero nav { gap: 6px; }
+  .nw-hero nav a { padding-inline: 9px; font-size: 15px; }
 }
 
 /* On short laptop screens the history is trimmed, so the next heading still shows. */

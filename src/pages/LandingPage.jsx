@@ -123,11 +123,15 @@ export function LandingPage() {
           </Link>
           <nav aria-label="Account">
             {isAuthenticated ? (
-              <Link to="/dashboard">Dashboard</Link>
+              <Link to="/dashboard" className="is-solid">
+                Dashboard
+              </Link>
             ) : (
               <>
                 <Link to="/login">Sign in</Link>
-                <Link to="/register">Create account</Link>
+                <Link to="/register" className="is-solid">
+                  Create account
+                </Link>
               </>
             )}
           </nav>
