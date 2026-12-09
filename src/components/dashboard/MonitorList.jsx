@@ -3,10 +3,17 @@ import { formatMs, formatPercent, withoutProtocol } from '../../lib/format.js';
 import { Checks } from './Checks.jsx';
 import { MonitorHistory } from './MonitorHistory.jsx';
 
-export const STATUS_LABELS = { up: 'Up', down: 'Down', paused: 'Paused', unknown: 'No checks yet' };
+export const STATUS_LABELS = {
+  up: 'Up',
+  down: 'Down',
+  paused: 'Paused',
+  unknown: 'No checks yet',
+  loading: 'Loading',
+};
 
-function statusOf(monitor, health) {
-  return monitor.is_active ? (health?.latestStatus ?? 'unknown') : 'paused';
+function statusOf(monitor, health, loading) {
+  if (!monitor.is_active) return 'paused';
+  return health?.latestStatus ?? (loading ? 'loading' : 'unknown');
 }
 
 function MonitorRow({ monitor, health, status, open, onToggle }) {
@@ -82,7 +89,7 @@ export function MonitorList() {
   const rows = monitors.map((monitor) => ({
     monitor,
     health: healthById[monitor.id],
-    status: statusOf(monitor, healthById[monitor.id]),
+    status: statusOf(monitor, healthById[monitor.id], loading.health),
   }));
   // Problems first. Otherwise they keep the order they came in.
   rows.sort((a, b) => (b.status === 'down') - (a.status === 'down'));
