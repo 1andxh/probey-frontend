@@ -30,22 +30,20 @@ export function Summary() {
   return (
     <section className="nd-summary" aria-label="Summary">
       <h1 role="status">{headline(state)}</h1>
-      {state.monitors.length > 0 ? (
-        <dl className="nd-figures">
-          <div>
-            <dt>Uptime, all time</dt>
-            <dd>{hasChecks ? formatPercent(stats.uptime_percentage) : '–'}</dd>
-          </div>
-          <div>
-            <dt>Average response</dt>
-            <dd>{hasChecks ? formatMs(stats.average_response_time) : '–'}</dd>
-          </div>
-          <div>
-            <dt>Active monitors</dt>
-            <dd>{stats ? `${stats.active_monitors} of ${stats.total_monitors}` : '–'}</dd>
-          </div>
-        </dl>
-      ) : null}
+      <dl className="nd-figures">
+        <div>
+          <dt>Uptime, all time</dt>
+          <dd>{hasChecks ? formatPercent(stats.uptime_percentage) : '–'}</dd>
+        </div>
+        <div>
+          <dt>Average response</dt>
+          <dd>{hasChecks ? formatMs(stats.average_response_time) : '–'}</dd>
+        </div>
+        <div>
+          <dt>Active monitors</dt>
+          <dd>{stats ? `${stats.active_monitors} of ${stats.total_monitors}` : '–'}</dd>
+        </div>
+      </dl>
     </section>
   );
 }

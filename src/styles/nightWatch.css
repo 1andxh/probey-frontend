@@ -1,4 +1,9 @@
 /* Night watch: the look every page shares. */
+
+/* Stand-ins sized to match our fonts, so text doesn't move when the real ones arrive. */
+@font-face { font-family: 'Hepta Slab Fallback'; src: local('Georgia'), local('Noto Serif'); size-adjust: 124%; ascent-override: 79.7%; descent-override: 21.2%; line-gap-override: 0%; }
+@font-face { font-family: 'Hind Fallback'; src: local('Arial'), local('Roboto'); size-adjust: 95.2%; ascent-override: 110.9%; descent-override: 57.4%; line-gap-override: 0%; }
+
 .nw {
   --deep: #111b4b;
   --line: #26357a;
@@ -9,10 +14,10 @@
   --up: #4fd08a;
   --red: #f0503a;
   --red-text: #ff9c8b;
-  --slab: 'Hepta Slab', Rockwell, Georgia, serif;
+  --slab: 'Hepta Slab', 'Hepta Slab Fallback', Rockwell, Georgia, serif;
   background: var(--deep);
   color: var(--mint);
-  font: 400 18px/1.5 'Hind', ui-sans-serif, system-ui, sans-serif;
+  font: 400 18px/1.5 'Hind', 'Hind Fallback', ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 .nw ::selection { background: var(--lamp); color: var(--deep); }

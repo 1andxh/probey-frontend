@@ -86,6 +86,20 @@ function ResultDetails({ result, checkedAt }) {
   );
 }
 
+/** Shows what a check reports, and holds its space until there's a result. */
+function ResultPlaceholder() {
+  return (
+    <dl className="nw-result is-empty" aria-hidden="true">
+      {['Status', 'Response time', 'Checked at'].map((label) => (
+        <div key={label}>
+          <dt>{label}</dt>
+          <dd>–</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 export function LandingPage() {
   const { isAuthenticated } = useAuth();
   const [url, setUrl] = useState('');
@@ -194,7 +208,9 @@ export function LandingPage() {
                     {isAuthenticated ? 'Monitor it from your dashboard' : 'Create an account to keep monitoring it'}
                   </Link>
                 </>
-              ) : null}
+              ) : (
+                <ResultPlaceholder />
+              )}
             </div>
           </div>
 

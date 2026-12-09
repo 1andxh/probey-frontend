@@ -50,7 +50,9 @@ export function ForgotPasswordPage() {
             {message}
           </p>
         ) : null}
-        {error ? <p role="alert">{error}</p> : null}
+        <p role="alert" className="nw-auth-error">
+          {error}
+        </p>
         <AuthSubmit submitting={submitting} busyLabel="Sending…">
           Send reset link
         </AuthSubmit>

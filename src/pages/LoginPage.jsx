@@ -78,7 +78,9 @@ export function LoginPage() {
           autoComplete="current-password"
           action={<Link to="/forgot-password">Forgot password?</Link>}
         />
-        {error ? <p role="alert">{error}</p> : null}
+        <p role="alert" className="nw-auth-error">
+          {error}
+        </p>
         <AuthSubmit submitting={submitting} busyLabel="Signing in…">
           Sign in
         </AuthSubmit>

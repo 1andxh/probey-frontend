@@ -43,7 +43,7 @@
 /* ─── Quick check ──────────────────────────────────────── */
 .nw-hero form { margin-top: 34px; }
 .nw-hero label { display: flex; align-items: baseline; gap: 14px; font: 500 20px var(--slab); }
-.nw-hero label span { color: var(--soft); font: 400 16px 'Hind', sans-serif; }
+.nw-hero label span { color: var(--soft); font: 400 16px 'Hind', 'Hind Fallback', sans-serif; }
 .nw-field { display: flex; margin-top: 12px; padding: 6px; background: var(--mint); border-radius: 8px; }
 .nw-field:focus-within { outline: 3px solid var(--lamp); outline-offset: 3px; }
 .nw-field input { flex: 1; min-width: 0; padding: 13px 14px; background: none; color: var(--deep); font-size: 21px; }
@@ -58,6 +58,7 @@
 
 /* Space is kept for the result, so the page doesn't jump when it arrives. */
 .nw-outcome { min-height: 156px; padding-top: 18px; }
+.nw-result.is-empty { color: var(--soft); }
 .nw-result { display: flex; flex-wrap: wrap; gap: 8px 40px; margin-bottom: 6px; font-variant-numeric: tabular-nums; }
 .nw-result > div { min-width: 0; }
 .nw-result dt, .nw-stats dt { color: var(--soft); font-size: 15px; }
@@ -132,6 +133,7 @@
   .nw-field button { min-width: 122px; padding-inline: 12px; font-size: 17px; }
   .nw-field input { padding-inline: 10px; font-size: 19px; }
   .nw-result { column-gap: 26px; }
+  .nw-outcome { min-height: 134px; }
   .nw-panel { padding: 20px 18px 8px; }
   .nw-panel table { font-size: 15px; }
   .nw-stats { gap: 20px; }
@@ -141,6 +143,12 @@
   .nw-demo-details { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-inline: 0; padding: 16px; }
   .nw-log > div { grid-template-columns: minmax(0, 1fr); }
   .nw-log .nw-button { order: 1; }
+}
+
+/* Keeps room for the longest text, so the page doesn't move as fonts load or hints change. */
+@media (max-width: 440px) {
+  .nw-headline p { min-height: 3lh; }
+  .nw-hint { min-height: 2lh; }
 }
 
 @media (max-width: 360px) {

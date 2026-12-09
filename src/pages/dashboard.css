@@ -77,7 +77,7 @@
   border: 1px solid var(--edge);
   border-radius: 6px;
   color: var(--mint);
-  font: 400 17px 'Hind', sans-serif;
+  font: 400 17px 'Hind', 'Hind Fallback', sans-serif;
 }
 .nd-fields select {
   padding-right: 38px;
@@ -231,7 +231,7 @@
   .nd-bar h2 { flex-basis: 100%; }
   .nd-bar p { order: 1; margin: 0; }
   .nd-bar .nd-button { flex: 1; }
-  .nd-bar p { flex-basis: 100%; }
+  .nd-bar p { flex-basis: 100%; min-height: 24px; }
   .nd-panel { padding: 18px; }
   .nd-fields { grid-template-columns: minmax(0, 1fr); }
   .nd-add-end { flex-wrap: wrap; }

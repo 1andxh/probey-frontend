@@ -116,61 +116,63 @@ export function AdminPage() {
             ) : null}
 
             <div className="nd-table nd-users">
-              <table>
-                <thead>
-                  <tr>
-                    <th scope="col">User</th>
-                    <th scope="col">Role</th>
-                    <th scope="col">Monitors</th>
-                    <th scope="col">Joined</th>
-                    <th scope="col">
-                      <span className="sr-only">Actions</span>
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {users.map((item) => (
-                    <tr key={item.id}>
-                      <td>
-                        <div className="nd-person">
-                          <span className="nd-initial" aria-hidden="true">
-                            {(item.name || item.email)[0]}
-                          </span>
-                          <div>
-                            <strong>{item.name || item.email}</strong>
-                            {item.name ? <small>{item.email}</small> : null}
-                          </div>
-                        </div>
-                      </td>
-                      <td>
-                        <span className={`nd-role is-${item.role}`}>{item.role}</span>
-                      </td>
-                      <td>
-                        <div className="nd-meter">
-                          <span>{item.monitor_count}</span>
-                          <i
-                            style={{ '--share': `${(item.monitor_count / mostMonitors) * 100}%` }}
-                          />
-                        </div>
-                      </td>
-                      <td>{formatDate(item.created_at)}</td>
-                      <td>
-                        {String(item.id) === String(user?.id) ? null : (
-                          <button
-                            type="button"
-                            className="nd-button is-danger"
-                            disabled={busyUserId === item.id}
-                            aria-label={`Delete ${item.email}`}
-                            onClick={() => onDeleteUser(item)}
-                          >
-                            {busyUserId === item.id ? 'Deleting…' : 'Delete'}
-                          </button>
-                        )}
-                      </td>
+              {users.length > 0 ? (
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">User</th>
+                      <th scope="col">Role</th>
+                      <th scope="col">Monitors</th>
+                      <th scope="col">Joined</th>
+                      <th scope="col">
+                        <span className="sr-only">Actions</span>
+                      </th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {users.map((item) => (
+                      <tr key={item.id}>
+                        <td>
+                          <div className="nd-person">
+                            <span className="nd-initial" aria-hidden="true">
+                              {(item.name || item.email)[0]}
+                            </span>
+                            <div>
+                              <strong>{item.name || item.email}</strong>
+                              {item.name ? <small>{item.email}</small> : null}
+                            </div>
+                          </div>
+                        </td>
+                        <td>
+                          <span className={`nd-role is-${item.role}`}>{item.role}</span>
+                        </td>
+                        <td>
+                          <div className="nd-meter">
+                            <span>{item.monitor_count}</span>
+                            <i
+                              style={{ '--share': `${(item.monitor_count / mostMonitors) * 100}%` }}
+                            />
+                          </div>
+                        </td>
+                        <td>{formatDate(item.created_at)}</td>
+                        <td>
+                          {String(item.id) === String(user?.id) ? null : (
+                            <button
+                              type="button"
+                              className="nd-button is-danger"
+                              disabled={busyUserId === item.id}
+                              aria-label={`Delete ${item.email}`}
+                              onClick={() => onDeleteUser(item)}
+                            >
+                              {busyUserId === item.id ? 'Deleting…' : 'Delete'}
+                            </button>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              ) : null}
               {users.length === 0 && !error ? (
                 <p>{loading ? 'Loading…' : 'No users found.'}</p>
               ) : null}

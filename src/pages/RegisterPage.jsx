@@ -74,7 +74,9 @@ export function RegisterPage() {
           minLength={8}
           hint="At least 8 characters"
         />
-        {error ? <p role="alert">{error}</p> : null}
+        <p role="alert" className="nw-auth-error">
+          {error}
+        </p>
         <AuthSubmit submitting={submitting} busyLabel="Creating…">
           Create account
         </AuthSubmit>
