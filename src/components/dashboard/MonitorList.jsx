@@ -42,7 +42,7 @@ function MonitorRow({ monitor, health, status, open, onToggle }) {
           {formatPercent(health?.recentUptime)}
         </p>
         <p className="nd-number">
-          <span className="sr-only">Average response </span>
+          <span className="sr-only">Average </span>
           {formatMs(health?.averageLatency)}
         </p>
         <svg className="nd-chevron" viewBox="0 0 24 24" aria-hidden="true">

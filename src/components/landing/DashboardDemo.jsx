@@ -129,7 +129,7 @@ export function DashboardDemo() {
                   {site.uptime}
                 </p>
                 <p className="nd-number">
-                  <span className="sr-only">Average response </span>
+                  <span className="sr-only">Average </span>
                   {site.average}
                 </p>
                 <svg className="nd-chevron" viewBox="0 0 24 24" aria-hidden="true">
