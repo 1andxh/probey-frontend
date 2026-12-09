@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api/client.js';
+import { DashboardDemo } from '../components/landing/DashboardDemo.jsx';
 import { HistoryPreview } from '../components/landing/HistoryPreview.jsx';
-import { MonitorsPreview } from '../components/landing/MonitorsPreview.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { joinUrl, normalizeUrl } from '../lib/normalizeUrl.js';
 import '../styles/nightWatch.css';
@@ -204,15 +204,14 @@ export function LandingPage() {
 
       <section className="nw-log">
         <div className="nw-wrap">
-          <h2>Every check, on record.</h2>
-          <p>Each block is one check. Brighter green is a faster response, and red is a failed check.</p>
-          <MonitorsPreview />
-          <p>
-            Sample data. A check fails if there's no response within 5 seconds or the status is 400 or above.
-          </p>
+          <div>
+            <h2>Every site, at a glance.</h2>
+            <p>Checked as often as every 10 seconds. Pick a site to see what happened.</p>
+          </div>
           <Link to={isAuthenticated ? '/dashboard' : '/register'} className="nw-button">
             {isAuthenticated ? 'Open your dashboard' : 'Create account'}
           </Link>
+          <DashboardDemo />
         </div>
       </section>
 
