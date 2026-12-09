@@ -25,26 +25,19 @@ const initialState = {
 function summarizeHistory(response) {
   const history = Array.isArray(response) ? response : response?.history ?? [];
   const latest = history[0] ?? null;
-  const visible = history.slice(0, 20);
-  const up = visible.filter((probe) => probe.is_up);
-  const failures = visible.length - up.length;
+  const up = history.filter((probe) => probe.is_up);
   const averageLatency =
     up.length === 0
       ? null
-      : Math.round(
-          up.reduce((total, probe) => total + Number(probe.latency_ms || 0), 0) / up.length,
-        );
+      : up.reduce((total, probe) => total + Number(probe.latency_ms || 0), 0) / up.length;
 
   return {
-    latest,
+    probes: history,
     latestStatus: latest ? (latest.is_up ? 'up' : 'down') : 'unknown',
-    checkedAt: latest?.checked_at ?? latest?.timestamp ?? null,
-    latency: latest?.is_up ? Math.round(Number(latest.latency_ms || 0)) : null,
-    recentUptime: visible.length === 0 ? null : Math.round((up.length / visible.length) * 1000) / 10,
+    checkedAt: latest?.timestamp ?? null,
+    recentUptime: history.length === 0 ? null : (up.length / history.length) * 100,
     averageLatency,
-    failures,
-    sampleSize: visible.length,
-    latestError: latest?.error_message ?? null,
+    failures: history.length - up.length,
   };
 }
 

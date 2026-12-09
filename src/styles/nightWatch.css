@@ -1,5 +1,4 @@
-/* Night watch: the look shared by the home page and the sign-in pages.
-   Scoped to .nw so the dashboard keeps its own look. */
+/* Night watch: the look every page shares. */
 .nw {
   --deep: #111b4b;
   --line: #26357a;
@@ -15,7 +14,6 @@
   font: 400 18px/1.5 'Hind', ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-html:has(.nw), html:has(.nw) body { background: #111b4b; }
 .nw ::selection { background: var(--lamp); color: var(--deep); }
 .nw a:focus-visible, .nw button:focus-visible { outline: 2px solid var(--lamp); outline-offset: 4px; }
 .nw-wrap { width: 100%; padding-inline: max(4vw, calc((100vw - 1560px) / 2)); }
@@ -36,6 +34,8 @@ html:has(.nw), html:has(.nw) body { background: #111b4b; }
 .nw-field button:active, .nw-button:active { transform: scale(0.97); }
 .nw-blocks i { height: 52px; background: var(--block); border-radius: 3px; }
 .nw-blocks .is-failed { background: none; box-shadow: inset 0 0 0 2px var(--red); }
+
+.nw-loading { display: grid; place-items: center; min-height: 100svh; }
 
 @media (hover: hover) and (pointer: fine) {
   .nw-field button:hover, .nw-button:hover { background: #ffdc7a; }

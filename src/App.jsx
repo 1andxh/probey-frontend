@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import './styles/nightWatch.css';
 import { AuthProvider, useAuth } from './context/AuthContext.jsx';
 import { AdminPage } from './pages/AdminPage.jsx';
 import { AuthCallbackPage } from './pages/AuthCallbackPage.jsx';
@@ -11,10 +12,8 @@ import { ResetPasswordPage } from './pages/ResetPasswordPage.jsx';
 
 function LoadingScreen() {
   return (
-    <main className="flex min-h-screen items-center justify-center px-6">
-      <p className="animate-softFade font-mono text-[0.75rem] uppercase tracking-widest text-muted">
-        Loading Probey
-      </p>
+    <main className="nw nw-loading">
+      <p role="status">Loading…</p>
     </main>
   );
 }
