@@ -111,6 +111,10 @@
 #quick-check { scroll-margin-top: 50vh; }
 
 @media (hover: hover) and (pointer: fine) {
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.nw-hero) { scroll-behavior: smooth; }
+}
+
   .nw-hero nav a:hover { background: var(--mint); box-shadow: inset 0 0 0 1px var(--mint); color: var(--deep); }
   .nw-hero nav .is-solid:hover { background: var(--lamp); box-shadow: none; }
   .nw-footer a:hover { text-decoration: underline; }
