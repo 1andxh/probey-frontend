@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { api } from '../../api/client.js';
 import { useApp } from '../../context/AppContext.jsx';
 import { useMonitors } from '../../hooks/useMonitors.js';
@@ -10,6 +10,7 @@ import {
   formatTime,
   formatWhen,
 } from '../../lib/format.js';
+import { ConfirmDialog } from '../ui/ConfirmDialog.jsx';
 import { Checks } from './Checks.jsx';
 
 const FIRST_ROWS = 8;
@@ -18,6 +19,8 @@ function Actions({ monitor }) {
   const { showToast } = useApp();
   const { deleteMonitor, toggleMonitor } = useMonitors();
   const [busy, setBusy] = useState(false);
+  const [confirming, setConfirming] = useState(false);
+  const deleteRef = useRef(null);
 
   async function run(action) {
     setBusy(true);
@@ -32,7 +35,7 @@ function Actions({ monitor }) {
   }
 
   function onDelete() {
-    if (!window.confirm(`Delete "${monitor.name}" and its history? This can't be undone.`)) return;
+    setConfirming(false);
     run(() => deleteMonitor(monitor.id));
   }
 
@@ -50,9 +53,25 @@ function Actions({ monitor }) {
       >
         {monitor.is_active ? 'Pause' : 'Resume'}
       </button>
-      <button type="button" className="nd-button is-danger" disabled={busy} onClick={onDelete}>
+      <button
+        ref={deleteRef}
+        type="button"
+        className="nd-button is-danger"
+        disabled={busy}
+        onClick={() => setConfirming(true)}
+      >
         Delete
       </button>
+      <ConfirmDialog
+        open={confirming}
+        title={`Delete ${monitor.name}?`}
+        confirmLabel="Delete monitor"
+        onConfirm={onDelete}
+        onClose={() => setConfirming(false)}
+        returnFocus={deleteRef}
+      >
+        Its checks and history go with it. This can't be undone.
+      </ConfirmDialog>
     </div>
   );
 }
