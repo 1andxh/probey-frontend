@@ -1,18 +1,22 @@
-﻿import { useEffect } from 'react';
-import { AppProvider, useApp } from '../context/AppContext.jsx';
-import { Container } from '../components/layout/Container.jsx';
-import { Header } from '../components/layout/Header.jsx';
-import { StatsGrid } from '../components/stats/StatsGrid.jsx';
-import { AddMonitorForm } from '../components/monitors/AddMonitorForm.jsx';
-import { MonitorTable } from '../components/monitors/MonitorTable.jsx';
-import { HistoryPanel } from '../components/history/HistoryPanel.jsx';
-import { Button } from '../components/ui/Button.jsx';
+import { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { AddMonitor } from '../components/dashboard/AddMonitor.jsx';
+import { AppHeader } from '../components/dashboard/AppHeader.jsx';
+import { MonitorList } from '../components/dashboard/MonitorList.jsx';
+import { Summary } from '../components/dashboard/Summary.jsx';
 import { Toast } from '../components/ui/Toast.jsx';
+import { AppProvider, useApp } from '../context/AppContext.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
+import { formatTime } from '../lib/format.js';
+import '../styles/board.css';
+import './dashboard.css';
 
 function DashboardContent() {
   const { dispatch, loadInitialData, state } = useApp();
-  const { user } = useAuth();
+  const { isAdmin, user } = useAuth();
+  const addRef = useRef(null);
+  const wasFormOpen = useRef(false);
+  const refreshing = state.loading.stats || state.loading.monitors;
 
   useEffect(() => {
     loadInitialData();
@@ -34,44 +38,65 @@ function DashboardContent() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [dispatch, state.formOpen, state.openMonitorId]);
 
+  // Closing the form would otherwise drop keyboard users back at the top of the page.
+  useEffect(() => {
+    if (wasFormOpen.current && !state.formOpen) addRef.current?.focus();
+    wasFormOpen.current = state.formOpen;
+  }, [state.formOpen]);
+
   return (
-    <>
-      <Header />
-      <main className="pt-24 pb-16">
-        <Container>
+    <div className="pb nd">
+      <AppHeader>
+        {isAdmin ? (
+          <Link to="/admin" className="pb-button is-plain">
+            Admin
+          </Link>
+        ) : null}
+      </AppHeader>
+      <main>
+        <div className="nd-wrap">
           {user && user.is_verified === false ? (
-            <section className="mb-6 rounded-none border border-warning/20 bg-warning/10 p-4">
-              <p className="font-mono text-sm font-semibold text-warning">Verify your email</p>
-              <p className="mt-2 font-mono text-sm leading-6 text-text-sub">
-                You are signed in, but some monitor actions may stay locked until you verify your
-                email from the link we sent.
-              </p>
-            </section>
+            <p className="nd-notice">
+              Verify your email to start monitoring. The link is in the email we sent you.
+            </p>
           ) : null}
-          <StatsGrid />
 
-          <section className="mt-10" aria-labelledby="monitors-heading">
-            <div className="mb-4 flex items-center justify-between gap-4">
-              <h1 id="monitors-heading" className="font-mono text-lg font-semibold text-text">
-                Monitors
-              </h1>
-              <Button
-                type="button"
-                onClick={() => dispatch({ type: 'TOGGLE_FORM' })}
-                aria-expanded={state.formOpen}
-              >
-                {state.formOpen ? 'Close' : '+ Add'}
-              </Button>
+          <Summary />
+
+          <section className="nd-sheet" aria-labelledby="monitors-heading">
+            <div className="nd-bar">
+              <h2 id="monitors-heading">Monitors</h2>
+              <p>{state.lastRefreshed ? `Updated ${formatTime(state.lastRefreshed)}` : null}</p>
+              {/* The empty list has its own button. */}
+              {state.monitors.length > 0 || state.loading.monitors ? (
+                <>
+                  <button
+                    type="button"
+                    className="nd-button"
+                    onClick={loadInitialData}
+                    aria-disabled={refreshing}
+                  >
+                    Refresh
+                  </button>
+                  <button
+                    ref={addRef}
+                    type="button"
+                    className="nd-button is-main"
+                    aria-expanded={state.formOpen}
+                    onClick={() => dispatch({ type: 'TOGGLE_FORM' })}
+                  >
+                    Add monitor
+                  </button>
+                </>
+              ) : null}
             </div>
-
-            <AddMonitorForm />
-            <MonitorTable />
-            <HistoryPanel />
+            {state.formOpen ? <AddMonitor /> : null}
+            <MonitorList />
           </section>
-        </Container>
+        </div>
       </main>
       <Toast />
-    </>
+    </div>
   );
 }
 

@@ -1,0 +1,171 @@
+/* The home page. Shared styles are in styles/board.css. */
+.pb-first { padding-block: 56px 72px; }
+.pb-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 32px; margin-bottom: 32px; }
+.pb-intro h1 { font-size: clamp(36px, 4.4vw, 56px); line-height: 1.02; }
+.pb-intro p { max-width: 46ch; color: var(--muted); font-size: 17px; }
+
+/* ─── The board ────────────────────────────────────────── */
+.pb-board { background: var(--surface); border: 1px solid var(--rule-strong); border-radius: 10px; box-shadow: 0 1px 2px #0000000a, 0 12px 32px -16px #00000026; overflow: hidden; }
+.pb-board-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 20px; border-bottom: 1px solid var(--rule); }
+.pb-board-head h2 { font-size: 15px; letter-spacing: -0.01em; }
+.pb-clock { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; }
+.pb-clock time { color: var(--ink); font-size: 15px; }
+.pb-now { width: 8px; height: 8px; border-radius: 50%; background: var(--signal); }
+@keyframes pb-blink { 50% { opacity: 0.25; } }
+
+.pb-check { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 20px; padding: 16px 20px; border-bottom: 1px solid var(--rule); background: #fcfcfc; }
+.pb-check label { font-weight: 500; white-space: nowrap; }
+.pb-check-field { display: flex; gap: 8px; }
+.pb-check input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding-inline: 14px;
+  background: var(--surface);
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  font: 400 17px var(--mono);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.pb-check input::placeholder { color: var(--faint); }
+.pb .pb-check input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px #f2600c40; }
+.pb-check .pb-button { min-height: 44px; min-width: 112px; }
+.pb-hint { grid-column: 2; min-height: 24px; color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+.pb-hint b { color: var(--signal-text); font-weight: 500; }
+.pb .is-wrong { color: var(--down); }
+
+/* Fixed row heights keep the board still as checks arrive. */
+.pb-table table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 15px; }
+.pb-table th { height: 40px; padding: 0 12px; color: var(--muted); font-size: 13px; font-weight: 500; text-align: left; border-bottom: 1px solid var(--rule); }
+.pb-table td { height: 48px; padding: 0 12px; border-bottom: 1px solid var(--rule); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pb-table tr:last-child td { border-bottom: 0; }
+.pb-table :is(th, td):first-child { width: 112px; padding-left: 20px; }
+.pb-table :is(th, td):nth-child(3) { width: 84px; }
+.pb-table :is(th, td):nth-child(4) { width: 112px; }
+.pb-table :is(th, td):nth-child(5) { width: 104px; text-align: right; }
+.pb-table :is(th, td):last-child { padding-right: 20px; }
+.pb-site { display: table-cell; }
+.pb-site .pb-mono { overflow: hidden; text-overflow: ellipsis; }
+.pb-tag { margin-left: 10px; padding: 2px 8px; border-radius: 99px; background: #fff1e8; color: #a33f06; font-size: 12px; font-weight: 500; }
+.pb-every { color: var(--muted); }
+.pb-status { font-weight: 500; }
+.pb-status span + span { margin-left: 8px; color: var(--muted); font-weight: 400; }
+.pb-status span:first-child::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: currentColor; vertical-align: 1px; }
+.is-up .pb-status span:first-child { color: var(--up); }
+.is-down .pb-status span:first-child { color: var(--down); }
+.is-checking .pb-status span:first-child { color: var(--signal-text); }
+.is-checking .pb-status span:first-child::before { animation: pb-blink 0.8s steps(1) infinite; }
+.pb-note { color: var(--muted); }
+/* A failed check takes the whole row. */
+.pb-table tr.is-down td { background: var(--down-band); }
+.is-down .pb-note { color: var(--down); }
+.pb-table tr.is-yours td { background: #fff8f3; }
+.pb-table tr.is-yours.is-down td { background: var(--down-band); }
+
+/* The newest check drops in at the top, and the rest move down one row together. */
+.pb-table tbody { animation: pb-arrive 420ms var(--ease-out); }
+.pb-table tbody tr:first-child { animation: pb-land 420ms var(--ease-out); }
+@keyframes pb-arrive { from { transform: translateY(-48px); } }
+@keyframes pb-land { from { opacity: 0; } }
+.pb-table { overflow: hidden; }
+
+.pb-board-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding: 12px 20px; border-top: 1px solid var(--rule); background: #fcfcfc; color: var(--muted); font-size: 13px; }
+
+/* ─── Every site on one board ──────────────────────────── */
+.pb-second { padding-block: 24px 96px; }
+.pb-second-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
+.pb-second h2 { font-size: clamp(28px, 3vw, 40px); line-height: 1.1; }
+.pb-second-head p { margin-top: 8px; color: var(--muted); }
+
+.pb-sites { background: var(--surface); border: 1px solid var(--rule-strong); border-radius: 10px; overflow: hidden; }
+.pb-sites-head, .pb-site-row { display: grid; grid-template-columns: 230px 64px minmax(0, 1fr) 64px 76px; align-items: center; gap: 20px; padding-inline: 20px; }
+.pb-sites-head { height: 40px; border-bottom: 1px solid var(--rule); color: var(--muted); font-size: 13px; font-weight: 500; }
+.pb-sites-head span:nth-child(n + 4) { text-align: right; }
+.pb-sites li { position: relative; border-bottom: 1px solid var(--rule); }
+.pb-sites li:last-child { border-bottom: 0; }
+.pb-site-row { min-height: 68px; }
+.pb-site-name { min-width: 0; }
+.pb-site-name h3 { font-size: 16px; letter-spacing: -0.02em; }
+.pb-site-name button { display: block; max-width: 100%; overflow: hidden; text-align: left; text-overflow: ellipsis; white-space: nowrap; }
+.pb-site-name button::after { content: ''; position: absolute; inset: 0; }
+.pb .pb-site-name button:focus-visible { outline: none; }
+.pb-site-name button:focus-visible::after { outline: 2px solid var(--signal); outline-offset: -2px; }
+.pb-site-name p { display: flex; gap: 10px; color: var(--muted); font-size: 13px; white-space: nowrap; }
+.pb-site-name p .pb-mono { overflow: hidden; text-overflow: ellipsis; }
+.pb-state { flex: none; font-weight: 500; }
+.pb-state::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: currentColor; vertical-align: 1px; }
+.pb-sites .is-up .pb-state { color: var(--up); }
+.pb-sites .is-down .pb-state { color: var(--down); }
+.pb-sites .pb-every { font-size: 14px; }
+.pb-num { font-size: 14px; text-align: right; }
+.pb-strip { position: relative; z-index: 1; cursor: pointer; }
+.pb-sites li.is-open { background: #fcfcfc; }
+
+/* The strips reuse the dashboard's check drawing, in this look's colours. */
+.pb .nd-checks { position: relative; }
+.pb .nd-blocks { display: flex; height: 28px; }
+.pb .nd-bars { display: flex; height: 112px; }
+.pb .nd-checks span { display: flex; flex: 0 1 100%; align-items: flex-end; min-width: 0; padding-inline: 1px; }
+.pb .nd-blocks span { max-width: 16px; }
+.pb .nd-bars span { max-width: 24px; }
+.pb .nd-checks i { width: 100%; height: 70%; background: var(--up); border-radius: 1.5px; }
+.pb .nd-bars i { height: var(--size, 100%); border-radius: 2px 2px 0 0; }
+.pb .nd-checks .is-failed { height: 100%; background: var(--down); }
+.pb .nd-tip { position: absolute; z-index: 2; bottom: calc(100% + 6px); width: max-content; padding: 4px 8px; background: var(--ink); border-radius: 5px; color: var(--ground); font: 400 13px var(--mono); pointer-events: none; }
+
+.pb-site-detail { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 40px; padding: 8px 20px 20px; }
+.pb-axis { display: flex; justify-content: space-between; margin-top: 6px; color: var(--muted); font-size: 12px; }
+.pb-site-detail dl { display: grid; align-content: start; gap: 12px; }
+.pb-site-detail dt { color: var(--muted); font-size: 13px; }
+.pb-site-detail dd { font-size: 15px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .pb-sites li:not(.is-open):hover { background: #fcfcfc; }
+  .pb .nd-checks span:hover i { filter: brightness(1.2); }
+}
+
+@media (max-width: 900px) {
+  .pb-intro { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .pb-table :is(th, td):nth-child(3) { display: none; }
+  .pb-sites-head, .pb-site-row { grid-template-columns: 190px minmax(0, 1fr) 60px 72px; }
+  .pb-sites-head span:nth-child(2), .pb-site-row .pb-every { display: none; }
+}
+
+@media (max-width: 700px) {
+  .pb-first { padding-block: 32px 48px; }
+  .pb-board { margin-inline: -8px; }
+  .pb-board-head, .pb-check, .pb-board-foot { padding-inline: 14px; }
+  .pb-clock span:last-child { display: none; }
+  .pb-check { grid-template-columns: minmax(0, 1fr); }
+  .pb-hint { grid-column: 1; min-height: 42px; }
+
+  /* Each check becomes two lines: when and where, then how it went. */
+  .pb-table thead { display: none; }
+  .pb-table table, .pb-table tbody { display: block; }
+  .pb-table tr { display: grid; grid-template-columns: 72px auto minmax(0, 1fr); grid-template-rows: 28px 26px; align-items: center; column-gap: 10px; height: 72px; padding: 8px 14px; border-bottom: 1px solid var(--rule); }
+  .pb-table tr:last-child { border-bottom: 0; }
+  .pb-table tr.is-down, .pb-table tr.is-yours { background: var(--down-band); }
+  .pb-table tr.is-yours:not(.is-down) { background: #fff8f3; }
+  .pb-table td, .pb-table tr.is-down td, .pb-table tr.is-yours td { display: block; min-width: 0; width: auto !important; height: auto; padding: 0 !important; border: 0; background: none; text-align: left !important; }
+  .pb-table tr td:nth-child(3) { display: none !important; }
+  .pb-table td:nth-child(1) { grid-area: 1 / 1; color: var(--muted); font-size: 14px; }
+  .pb-table td:nth-child(2) { grid-area: 1 / 2 / 2 / 4; }
+  .pb-table td:nth-child(4) { grid-area: 2 / 1; font-size: 14px; }
+  .pb-table td:nth-child(4) span + span { display: none; }
+  .pb-table td:nth-child(5) { grid-area: 2 / 2; font-size: 14px; }
+  .pb-table td:nth-child(6) { grid-area: 2 / 3; min-width: 0; font-size: 14px; }
+  @keyframes pb-arrive { from { transform: translateY(-72px); } }
+
+  .pb-second-head { flex-direction: column; align-items: stretch; }
+  .pb-second-head .pb-button { order: 1; min-height: 48px; }
+  .pb-sites { margin-inline: -8px; }
+  .pb-sites-head { display: none; }
+  .pb-site-row { grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px 14px; padding: 14px; }
+  .pb-site-name { grid-column: 1 / -1; }
+  .pb-strip { grid-column: 1 / -1; }
+  .pb-num { text-align: left; }
+  .pb-site-row .pb-num:last-child { grid-column: 3; }
+  .pb-num .sr-only { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; color: var(--muted); white-space: nowrap; }
+  .pb-site-detail { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 4px 14px 16px; }
+  .pb .nd-bars { height: 88px; }
+}

@@ -1,16 +1,27 @@
-import { Logo } from './Logo.jsx';
+import { Link } from 'react-router-dom';
+import { Logo } from '../home/Logo.jsx';
+import '../../styles/board.css';
+import './auth.css';
 
-export const authInputClass =
-  'rounded-sm border border-border bg-bg px-3.5 py-2.5 font-mono text-sm text-text focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent';
-
-export function AuthShell({ title, children }) {
+export function AuthShell({ title, intro, footer, children }) {
   return (
-    <main className="flex min-h-screen items-center justify-center px-5 py-12">
-      <section className="w-full max-w-md rounded-none border border-border-strong bg-surface p-7">
-        <Logo size="lg" />
-        {title ? <h1 className="mt-8 font-mono text-lg font-semibold text-text">{title}</h1> : null}
-        {children}
-      </section>
-    </main>
+    <div className="pb pb-auth">
+      <header className="pb-top">
+        <div className="pb-wrap">
+          <Link to="/" className="pb-brand">
+            <Logo />
+            Probey
+          </Link>
+        </div>
+      </header>
+      <main>
+        <div className="pb-auth-panel">
+          <h1>{title}</h1>
+          {intro ? <p className="pb-auth-intro">{intro}</p> : null}
+          {children}
+        </div>
+        {footer ? <p className="pb-auth-foot">{footer}</p> : null}
+      </main>
+    </div>
   );
 }

@@ -1,0 +1,267 @@
+/* The dashboard and admin pages. Shared styles are in styles/board.css. */
+.nd main { padding-bottom: 96px; }
+.nd-wrap { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 32px; }
+.nd p, .nd dd, .nd td { overflow-wrap: anywhere; }
+.pb-good { color: var(--up); }
+.pb-bad { color: var(--down); }
+
+/* ─── Header ───────────────────────────────────────────── */
+.nd-top nav { min-width: 0; }
+.nd-who { overflow: hidden; margin-right: 8px; color: var(--muted); font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
+.nd-notice { margin-top: 24px; padding: 10px 14px; background: #fff4ec; border: 1px solid #f9cfb3; border-radius: 6px; color: #8a3505; font-size: 15px; }
+
+/* ─── Summary ──────────────────────────────────────────── */
+.nd-summary { padding-block: 40px 28px; }
+.nd h1 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1; overflow-wrap: anywhere; }
+.nd-figures { display: flex; flex-wrap: wrap; gap: 12px 40px; }
+.nd-figures dt { color: var(--muted); font-size: 13px; }
+.nd-figures dd { font: 400 20px/1.4 var(--mono); font-variant-numeric: tabular-nums; }
+/* The three totals sit in one ruled strip. */
+/* The 1px gap shows the strip's own colour, so the rules between totals hold up when they wrap. */
+.nd-summary .nd-figures { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: 1px; margin-top: 24px; overflow: hidden; background: var(--rule); border: 1px solid var(--rule-strong); border-radius: 10px; }
+.nd-summary .nd-figures > div { padding: 14px 20px; background: var(--surface); }
+.nd-summary .nd-figures dd { margin-top: 2px; font-size: 26px; letter-spacing: -0.02em; }
+
+/* ─── Buttons ──────────────────────────────────────────── */
+.nd-button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding-inline: 14px;
+  background: var(--surface);
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px var(--rule-strong);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: transform 160ms var(--ease-out), background-color 150ms ease, box-shadow 150ms ease;
+}
+.nd-button:active { transform: scale(0.97); }
+.nd-button.is-main { background: var(--ink); box-shadow: none; color: var(--ground); }
+.nd-button.is-danger { color: var(--down); }
+.nd-button:is(:disabled, [aria-disabled='true']) { cursor: progress; opacity: 0.6; }
+
+/* ─── The sheet: a board of monitors ───────────────────── */
+.nd-sheet { background: var(--surface); border: 1px solid var(--rule-strong); border-radius: 10px; box-shadow: 0 1px 2px #0000000a, 0 12px 32px -16px #00000026; }
+.nd-bar { display: flex; align-items: center; gap: 8px; min-height: 60px; padding: 10px 20px; border-bottom: 1px solid var(--rule); }
+.nd-bar h2 { margin-right: auto; font-size: 16px; letter-spacing: -0.01em; }
+.nd-bar p { margin-right: 8px; color: var(--muted); font: 400 13px var(--mono); font-variant-numeric: tabular-nums; }
+
+/* ─── Adding a monitor ─────────────────────────────────── */
+.nd-panel { padding: 20px; }
+.nd-add { background: #fcfcfc; border-bottom: 1px solid var(--rule); }
+.nd-fields { display: grid; grid-template-columns: 1.4fr 1fr 200px; gap: 16px; }
+.nd-fields label { display: grid; gap: 6px; min-width: 0; font-size: 14px; font-weight: 500; }
+.nd-fields :is(input, select) {
+  width: 100%;
+  height: 40px;
+  padding-inline: 12px;
+  background-color: var(--surface);
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  font: 400 15px var(--sans);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.nd-fields input[name='url'] { font-family: var(--mono); }
+.nd-fields select {
+  padding-right: 36px;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f5f5f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 10px center;
+  background-repeat: no-repeat;
+  background-size: 16px;
+}
+.nd-fields input::placeholder { color: var(--faint); opacity: 1; }
+.nd .nd-fields :is(input, select):focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px #f2600c40; }
+.nd-fields [aria-invalid] { border-color: var(--down); }
+.nd-add-end { display: flex; align-items: center; gap: 8px; margin-top: 16px; }
+.nd-add-end p { flex: 1; min-width: 0; font-size: 14px; }
+.nd-add-end p:not(.pb-bad) { color: var(--muted); }
+
+/* ─── The list ─────────────────────────────────────────── */
+.nd-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr) 64px 80px 16px;
+  align-items: center;
+  gap: 20px;
+  min-height: 68px;
+  padding: 12px 20px;
+}
+.nd-columns { min-height: 40px; padding-block: 0; border-bottom: 1px solid var(--rule); color: var(--muted); font-size: 13px; font-weight: 500; }
+.nd-columns span:nth-child(n + 3) { text-align: right; }
+.nd-list > li + li { border-top: 1px solid var(--rule); }
+/* Rows waiting for their history keep their size but show only a faint placeholder. */
+.nd-list[aria-busy='true'] > li { background: linear-gradient(#f2f2f2 0 0) no-repeat 20px 50% / min(240px, 40%) 12px; }
+.nd-list[aria-busy='true'] > li > * { visibility: hidden; }
+.nd-list > li.is-open { background: #fcfcfc; }
+.nd-list > li:last-child, .nd-list > li:last-child .nd-row { border-radius: 0 0 9px 9px; }
+.nd-name { min-width: 0; }
+.nd-name :is(h3, h4) { font-size: 16px; font-weight: 600; letter-spacing: -0.02em; }
+.nd-name button { display: block; max-width: 100%; overflow: hidden; text-align: left; text-overflow: ellipsis; white-space: nowrap; }
+/* Makes the whole row the button's target. */
+.nd-name button::after { content: ''; position: absolute; inset: 0; }
+.nd .nd-name button:focus-visible { outline: none; }
+.nd-name button:focus-visible::after { outline: 2px solid var(--signal); outline-offset: -2px; }
+.nd-name p { display: flex; gap: 10px; color: var(--muted); font-size: 13px; white-space: nowrap; }
+.nd-status { flex: none; display: inline-flex; align-items: center; gap: 6px; font-weight: 500; }
+.nd-status::before { content: ''; width: 7px; height: 7px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px currentColor; }
+.nd-url { overflow: hidden; font-family: var(--mono); text-overflow: ellipsis; }
+.is-up .nd-status { color: var(--up); }
+.is-down .nd-status { color: var(--down); }
+.is-loading .nd-status { color: var(--faint); }
+.is-up .nd-status::before, .is-down .nd-status::before { background: currentColor; }
+.is-paused .nd-checks { opacity: 0.4; filter: grayscale(1); }
+.nd-number { font: 400 14px var(--mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.nd-history-cell { position: relative; z-index: 1; min-height: 28px; cursor: pointer; }
+.nd-chevron { width: 16px; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 200ms var(--ease-out); }
+.is-open .nd-chevron { transform: rotate(180deg); }
+
+/* ─── Checks ───────────────────────────────────────────── */
+.nd-checks { position: relative; }
+.nd-blocks { display: flex; height: 28px; }
+.nd-bars { display: flex; height: 112px; margin-top: 20px; }
+/* The gap is inside each slot, so the pointer is always over one. */
+.nd-checks span { display: flex; flex: 0 1 100%; align-items: flex-end; min-width: 0; padding-inline: 1px; }
+.nd-blocks span { max-width: 16px; }
+.nd-bars span { max-width: 24px; }
+.nd-checks i { width: 100%; background: var(--up); border-radius: 1.5px; }
+.nd-blocks i { height: 70%; }
+.nd-bars i { height: var(--size, 100%); border-radius: 2px 2px 0 0; }
+.nd-checks .is-failed { height: 100%; background: var(--down); }
+.nd-tip { position: absolute; z-index: 2; bottom: calc(100% + 6px); width: max-content; padding: 4px 8px; background: var(--ink); border-radius: 5px; color: var(--ground); font: 400 13px var(--mono); font-variant-numeric: tabular-nums; pointer-events: none; }
+.nd-axis { display: flex; justify-content: space-between; margin-top: 6px; color: var(--muted); font: 400 12px var(--mono); font-variant-numeric: tabular-nums; }
+
+/* ─── A monitor's history ──────────────────────────────── */
+.nd-history { padding: 4px 20px 20px; }
+.nd-history > p:first-child { color: var(--muted); }
+.nd-history .nd-figures { padding-top: 8px; }
+.nd-table { position: relative; margin-top: 20px; overflow-x: auto; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; }
+.nd table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.nd th { height: 36px; color: var(--muted); font-size: 13px; font-weight: 500; text-align: left; }
+.nd :is(th, td) { padding: 0 16px 0 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+.nd td { height: 40px; }
+.nd :is(th, td):first-child { padding-left: 16px; }
+.nd tr:last-child td { border-bottom: 0; }
+.nd-history td:not(.nd-error) { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.nd-history td.pb-good, .nd-history td.pb-bad { font-family: var(--sans); font-weight: 500; }
+/* A failed check takes the whole row, as on the home page. */
+.nd-history tr.is-down td { background: var(--down-band); }
+.nd td.nd-error { width: 45%; min-width: 160px; color: var(--muted); white-space: normal; }
+.nd tr.is-down td.nd-error { color: var(--down); }
+.nd-more { min-height: 44px; margin-top: 4px; color: var(--muted); font-size: 14px; text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: 4px; }
+.nd-history > [role='alert'] { margin-top: 12px; font-size: 14px; }
+.nd-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+.nd-actions p { flex: 1 1 220px; color: var(--muted); font-size: 14px; }
+
+/* ─── Admin ────────────────────────────────────────────── */
+.nd-users { margin: 0; border: 0; border-radius: 0 0 9px 9px; }
+.nd-message { padding: 20px; color: var(--muted); }
+.nd-message.pb-bad { padding-bottom: 0; color: var(--down); }
+.nd-users td { height: 64px; }
+.nd-users td:first-child { min-width: 200px; white-space: normal; }
+.nd-person { display: flex; align-items: center; gap: 12px; }
+.nd-person > div { min-width: 0; }
+.nd-initial { flex: none; display: grid; place-items: center; width: 36px; height: 36px; background: var(--ink); border-radius: 50%; color: var(--ground); font-size: 15px; font-weight: 500; text-transform: uppercase; }
+.nd-role { display: inline-block; padding: 2px 10px; background: #f0f0f0; border-radius: 99px; font-size: 13px; text-transform: capitalize; }
+.nd-role.is-admin { background: #fff1e8; color: #a33f06; font-weight: 500; }
+.nd-meter { display: flex; align-items: center; gap: 10px; font-family: var(--mono); }
+.nd-meter span { min-width: 2ch; text-align: right; }
+.nd-meter i { width: 88px; height: 6px; background: linear-gradient(var(--ink) 0 0) no-repeat 0 / var(--share) 100% #ececec; border-radius: 3px; }
+.nd-users td :is(strong, small) { display: block; font-size: 14px; }
+.nd-users strong { font-weight: 500; }
+.nd-users small, .nd-users > p { color: var(--muted); }
+.nd-users :is(th, td):last-child { padding-right: 16px; text-align: right; }
+
+/* ─── Empty, loading and messages ──────────────────────── */
+.nd-empty { padding: 32px 20px; }
+.nd-empty p { max-width: 46ch; margin-bottom: 16px; color: var(--muted); }
+.nd-loading { height: 280px; border-radius: 0 0 9px 9px; background: linear-gradient(var(--rule) 1px, transparent 1px) 0 0 / 100% 68px; opacity: 0.6; }
+.nd-toast { position: fixed; z-index: 20; right: 24px; bottom: 24px; max-width: calc(100vw - 48px); }
+.nd-toast p {
+  padding: 10px 16px;
+  background: var(--ink);
+  border-radius: 8px;
+  box-shadow: 0 12px 32px -8px #00000055;
+  color: var(--ground);
+  font-size: 15px;
+  transition: opacity 200ms ease, transform 200ms var(--ease-out);
+}
+@starting-style {
+  .nd-toast p { opacity: 0; transform: translateY(8px); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nd-button:not(.is-main):hover { box-shadow: inset 0 0 0 1px var(--ink); }
+  .nd-button.is-main:hover { background: #2b2b2b; }
+  .nd-list > li:not(.is-open) .nd-row:hover { background: #fcfcfc; }
+  .nd-checks span:hover i { filter: brightness(1.2); }
+  .nd-more:hover { color: var(--ink); text-decoration-color: currentColor; }
+}
+
+@media (max-width: 1000px) {
+  .nd-row { grid-template-columns: 190px minmax(0, 1fr) 60px 72px 16px; gap: 16px; }
+}
+
+@media (max-width: 700px) {
+  .nd-wrap { padding-inline: 16px; }
+  .nd-who { display: none; }
+  .nd-summary { padding-block: 24px 20px; }
+  /* Room for two lines, so a longer headline doesn't push the page down as it loads. */
+  .nd-summary h1[role='status'] { display: grid; align-content: end; min-height: 2.2em; }
+  .nd-summary .nd-figures { margin-top: 16px; }
+  /* Admin's five totals go two to a row, the last across both. */
+  .nd-summary .nd-figures:has(> :nth-child(4)) { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nd-summary .nd-figures:has(> :nth-child(5)) > :last-child { grid-column: 1 / -1; }
+  .nd-summary .nd-figures > div { display: flex; flex-direction: column; justify-content: space-between; padding: 10px 12px; }
+  .nd-summary .nd-figures dt { font-size: 12px; line-height: 1.3; }
+  .nd-summary .nd-figures dd { font-size: 18px; }
+  .nd-sheet { margin-inline: -8px; }
+  .nd-button { min-height: 44px; }
+  .nd-meter i { display: none; }
+
+  /* Each user becomes a card. */
+  .nd-users thead { display: none; }
+  .nd-users, .nd-users :is(table, tbody) { display: block; }
+  .nd-users tr { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 14px; border-top: 1px solid var(--rule); }
+  .nd-users tr:first-child { border-top: 0; }
+  .nd-users td, .nd-users td:first-child { height: auto; padding: 0; border: 0; }
+  .nd-users td:first-child { flex: 1 0 100%; min-width: 0; }
+  .nd-users td:nth-child(3) .nd-meter { gap: 5px; }
+  .nd-users td:nth-child(3) span { min-width: 0; }
+  .nd-users td:nth-child(3) .nd-meter::after { content: 'monitors'; color: var(--muted); font-family: var(--sans); }
+  .nd-users td:nth-child(4) { color: var(--muted); }
+  .nd-users td:last-child { margin-left: auto; padding: 0; }
+  .nd-figures { gap: 12px 24px; }
+  .nd-figures dd { font-size: 17px; }
+  .nd-bar { flex-wrap: wrap; padding: 12px 14px; }
+  .nd-bar h2 { flex-basis: 100%; }
+  .nd-bar p { order: 1; flex-basis: 100%; min-height: 20px; margin: 0; }
+  .nd-bar .nd-button { flex: 1; }
+  .nd-panel { padding: 14px; }
+  .nd-fields { grid-template-columns: minmax(0, 1fr); }
+  .nd-fields :is(input, select) { height: 44px; font-size: 16px; }
+  .nd-add-end { flex-wrap: wrap; }
+  .nd-add-end p { flex-basis: 100%; }
+  .nd-add-end .nd-button { flex: 1; }
+
+  /* Each monitor becomes its name, then its blocks, then its figures. */
+  .nd-columns { display: none; }
+  .nd-row { grid-template-columns: 120px minmax(0, 1fr) 16px; gap: 10px 8px; padding: 14px; }
+  .nd-name { grid-column: 1 / 3; }
+  .nd-history-cell { grid-column: 1 / -1; grid-row: 2; }
+  .nd-chevron { grid-area: 1 / 3; }
+  .nd-number { text-align: left; }
+  .nd-number .sr-only { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; color: var(--muted); font-family: var(--sans); white-space: nowrap; }
+  .nd-history { padding: 4px 14px 16px; }
+  .nd-history :is(th, td) { padding-right: 10px; }
+  .nd :is(th, td):first-child { padding-left: 10px; }
+  .nd td.nd-error { min-width: 80px; }
+  .nd-bars { height: 88px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nd * { transition: none !important; }
+}

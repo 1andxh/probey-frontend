@@ -1,17 +1,18 @@
-﻿import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { api } from '../api/client.js';
-import { Button } from '../components/ui/Button.jsx';
-import { Container } from '../components/layout/Container.jsx';
-import { Logo } from '../components/layout/Logo.jsx';
+import { AppHeader } from '../components/dashboard/AppHeader.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
+import { formatMs, formatPercent } from '../lib/format.js';
+import '../styles/board.css';
+import './dashboard.css';
 
 const statItems = [
   ['Users', (data) => data.total_users],
   ['Monitors', (data) => data.total_monitors],
-  ['Probes', (data) => data.total_probes_recorded],
-  ['Uptime', (data) => `${Number(data.overall_uptime_percentage ?? 0).toFixed(1)}%`],
-  ['Avg latency', (data) => `${Math.round(Number(data.average_response_time ?? 0))}ms`],
+  ['Checks', (data) => Number(data.total_probes_recorded).toLocaleString('en')],
+  ['Uptime', (data) => formatPercent(data.overall_uptime_percentage)],
+  ['Average response', (data) => formatMs(data.average_response_time)],
 ];
 
 function formatDate(value) {
@@ -24,8 +25,7 @@ function formatDate(value) {
 }
 
 export function AdminPage() {
-  const { logout, user } = useAuth();
-  const navigate = useNavigate();
+  const { user } = useAuth();
   const [stats, setStats] = useState(null);
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -51,11 +51,6 @@ export function AdminPage() {
     loadAdminData();
   }, []);
 
-  async function onLogout() {
-    await logout();
-    navigate('/');
-  }
-
   async function onDeleteUser(target) {
     if (String(target.id) === String(user?.id)) {
       setError('Admins cannot delete their own account from this screen.');
@@ -76,123 +71,113 @@ export function AdminPage() {
     }
   }
 
+  const mostMonitors = Math.max(1, ...users.map((item) => item.monitor_count));
+
   return (
-    <main className="min-h-screen pb-16">
-      <header className="border-b-2 border-border-strong bg-bg">
-        <Container>
-          <div className="flex h-16 items-center justify-between gap-4">
-            <Logo to="/dashboard" />
-            <div className="flex items-center gap-2">
-              <Link
-                to="/dashboard"
-                className="rounded-sm px-3.5 py-2 font-mono text-sm font-medium text-text-sub transition-colors duration-150 hover:bg-surface-2 hover:text-text"
+    <div className="pb nd">
+      <AppHeader>
+        <Link to="/dashboard" className="pb-button is-plain">
+          Dashboard
+        </Link>
+      </AppHeader>
+      <main>
+        <div className="nd-wrap">
+          <section className="nd-summary" aria-label="Platform summary">
+            <h1>Admin</h1>
+            <dl className="nd-figures">
+              {statItems.map(([label, getter]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{stats ? getter(stats) : '–'}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+
+          <section className="nd-sheet" aria-labelledby="users-heading">
+            <div className="nd-bar">
+              <h2 id="users-heading">Users</h2>
+              <button
+                type="button"
+                className="nd-button"
+                onClick={loadAdminData}
+                aria-disabled={loading}
               >
-                Dashboard
-              </Link>
-              <Button type="button" variant="ghost" onClick={loadAdminData} disabled={loading}>
-                {loading ? 'Refreshing' : 'Refresh'}
-              </Button>
-              <Button type="button" variant="ghost" onClick={onLogout}>
-                Logout
-              </Button>
+                Refresh
+              </button>
             </div>
-          </div>
-        </Container>
-      </header>
 
-      <Container>
-        <section className="py-10">
-          <p className="font-mono text-[0.72rem] uppercase tracking-widest text-accent">
-            Admin dashboard
-          </p>
-          <h1 className="mt-3 font-mono text-4xl font-extrabold tracking-tight text-text">
-            Platform overview
-          </h1>
-        </section>
+            {error ? (
+              <p role="alert" className="pb-bad nd-message">
+                {error}
+              </p>
+            ) : null}
 
-        {error ? (
-          <div className="mb-5 rounded-sm border border-danger/20 bg-danger/5 p-4 font-mono text-sm text-danger">
-            {error}
-          </div>
-        ) : null}
-
-        <section
-          className="grid grid-cols-2 divide-x divide-y divide-border border border-border-strong bg-surface md:grid-cols-5 md:divide-y-0"
-          aria-label="Admin stats"
-        >
-          {statItems.map(([label, getter]) => (
-            <div key={label} className="p-5">
-              <div className="font-mono text-[0.65rem] uppercase tracking-widest text-muted">
-                {label}
-              </div>
-              <div className="mt-3 font-mono text-2xl font-bold text-text">
-                {loading || !stats ? '-' : getter(stats)}
-              </div>
+            <div className="nd-table nd-users">
+              {users.length > 0 ? (
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">User</th>
+                      <th scope="col">Role</th>
+                      <th scope="col">Monitors</th>
+                      <th scope="col">Joined</th>
+                      <th scope="col">
+                        <span className="sr-only">Actions</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {users.map((item) => (
+                      <tr key={item.id}>
+                        <td>
+                          <div className="nd-person">
+                            <span className="nd-initial" aria-hidden="true">
+                              {(item.name || item.email)[0]}
+                            </span>
+                            <div>
+                              <strong>{item.name || item.email}</strong>
+                              {item.name ? <small>{item.email}</small> : null}
+                            </div>
+                          </div>
+                        </td>
+                        <td>
+                          <span className={`nd-role is-${item.role}`}>{item.role}</span>
+                        </td>
+                        <td>
+                          <div className="nd-meter">
+                            <span>{item.monitor_count}</span>
+                            <i
+                              style={{ '--share': `${(item.monitor_count / mostMonitors) * 100}%` }}
+                            />
+                          </div>
+                        </td>
+                        <td>{formatDate(item.created_at)}</td>
+                        <td>
+                          {String(item.id) === String(user?.id) ? null : (
+                            <button
+                              type="button"
+                              className="nd-button is-danger"
+                              disabled={busyUserId === item.id}
+                              aria-label={`Delete ${item.email}`}
+                              onClick={() => onDeleteUser(item)}
+                            >
+                              {busyUserId === item.id ? 'Deleting…' : 'Delete'}
+                            </button>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              ) : null}
+              {users.length === 0 && !error ? (
+                <p className="nd-message">{loading ? 'Loading…' : 'No users found.'}</p>
+              ) : null}
             </div>
-          ))}
-        </section>
-
-        <section className="mt-10 overflow-x-auto border border-border-strong bg-surface" aria-label="Users">
-          <table className="w-full border-collapse">
-            <thead>
-              <tr>
-                {['User', 'Role', 'Monitors', 'Created', 'Actions'].map((heading) => (
-                  <th
-                    key={heading}
-                    scope="col"
-                    className="py-3 px-4 text-left font-mono text-[0.62rem] font-normal uppercase tracking-widest text-muted last:text-right"
-                  >
-                    {heading}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {loading ? (
-                <tr>
-                  <td colSpan={5} className="py-12 text-center font-mono text-sm text-text-sub">
-                    Loading users
-                  </td>
-                </tr>
-              ) : users.length === 0 ? (
-                <tr>
-                  <td colSpan={5} className="py-12 text-center font-mono text-sm text-text-sub">
-                    No users found
-                  </td>
-                </tr>
-              ) : (
-                users.map((item) => (
-                  <tr key={item.id} className="transition-colors hover:bg-surface-2">
-                    <td className="border-t border-border py-3.5 px-4">
-                      <div className="font-mono text-sm font-medium text-text">{item.name || item.email}</div>
-                      <div className="mt-1 font-mono text-[0.68rem] text-muted">{item.email}</div>
-                    </td>
-                    <td className="border-t border-border py-3.5 px-4 font-mono text-xs uppercase tracking-widest text-text-sub">
-                      {item.role}
-                    </td>
-                    <td className="border-t border-border py-3.5 px-4 font-mono text-sm text-text-sub">
-                      {item.monitor_count}
-                    </td>
-                    <td className="border-t border-border py-3.5 px-4 font-mono text-sm text-text-sub">
-                      {formatDate(item.created_at)}
-                    </td>
-                    <td className="border-t border-border py-3.5 px-4 text-right">
-                      <Button
-                        type="button"
-                        variant="danger"
-                        disabled={busyUserId === item.id}
-                        onClick={() => onDeleteUser(item)}
-                      >
-                        {busyUserId === item.id ? 'Deleting' : 'Delete'}
-                      </Button>
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </section>
-      </Container>
-    </main>
+          </section>
+        </div>
+      </main>
+    </div>
   );
 }

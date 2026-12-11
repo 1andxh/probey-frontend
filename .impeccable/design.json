@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T12:33:21.201078+00:00",
+  "title": "Design System: Probey",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Ground"
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink"
+      },
+      "signal": {
+        "role": "accent",
+        "displayName": "Signal orange"
+      },
+      "signal-text": {
+        "role": "accent",
+        "displayName": "Signal text"
+      },
+      "up": {
+        "role": "status",
+        "displayName": "Up"
+      },
+      "down": {
+        "role": "status",
+        "displayName": "Down"
+      },
+      "down-band": {
+        "role": "status",
+        "displayName": "Failed row"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page headlines."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "Times, addresses, codes and milliseconds; tabular numerals."
+      }
+    },
+    "shadows": [
+      {
+        "name": "board",
+        "value": "0 1px 2px #0000000a, 0 12px 32px -16px #00000026",
+        "purpose": "The one raised level: boards and the sign-in card."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Press, focus and arrival transitions."
+      },
+      {
+        "name": "board-arrive",
+        "value": "420ms",
+        "purpose": "Rows slide down one place as a new check lands."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "700px"
+      },
+      {
+        "name": "narrow",
+        "value": "380px"
+      },
+      {
+        "name": "tablet",
+        "value": "900px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action in an area.",
+      "html": "<button class=\"ds-btn ds-btn-solid\">Run check</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:6px;font:500 15px Geist,system-ui,sans-serif;border:0;cursor:pointer;transition:transform 160ms cubic-bezier(0.23,1,0.32,1),background-color 150ms ease,box-shadow 150ms ease}.ds-btn:active{transform:scale(0.97)}.ds-btn:focus-visible{outline:2px solid #f2600c;outline-offset:3px}.ds-btn-solid{background:#0a0a0a;color:#fafafa}.ds-btn-solid:hover{background:#2b2b2b}"
+    },
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Secondary actions.",
+      "html": "<button class=\"ds-btn ds-btn-line\">Refresh</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:6px;font:500 15px Geist,system-ui,sans-serif;border:0;cursor:pointer;transition:transform 160ms cubic-bezier(0.23,1,0.32,1),background-color 150ms ease,box-shadow 150ms ease}.ds-btn:active{transform:scale(0.97)}.ds-btn:focus-visible{outline:2px solid #f2600c;outline-offset:3px}.ds-btn-line{background:#fff;color:#0a0a0a;box-shadow:inset 0 0 0 1px #d4d4d4}.ds-btn-line:hover{box-shadow:inset 0 0 0 1px #0a0a0a}"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Address field, in Geist Mono.",
+      "html": "<input class=\"ds-input\" placeholder=\"github\">",
+      "css": ".ds-input{height:44px;padding:0 12px;background:#fff;border:1px solid #d4d4d4;border-radius:6px;font:400 16px 'Geist Mono',ui-monospace,monospace;color:#0a0a0a;caret-color:#f2600c}.ds-input::placeholder{color:#737373}.ds-input:focus{outline:none;border-color:#0a0a0a;box-shadow:0 0 0 3px #f2600c40}"
+    },
+    {
+      "name": "Your-check tag",
+      "kind": "chip",
+      "refersTo": "tag-yours",
+      "description": "Marks the visitor's own checks on the board.",
+      "html": "<span class=\"ds-tag\">Your check</span>",
+      "css": ".ds-tag{padding:2px 8px;border-radius:99px;background:#fff1e8;color:#a33f06;font:500 12px Geist,system-ui,sans-serif}"
+    },
+    {
+      "name": "Check rows",
+      "kind": "custom",
+      "refersTo": "board",
+      "description": "Board rows: a passing check and a failed one.",
+      "html": "<table class=\"ds-board\"><tr><td>11:46:04</td><td>docs.yoursite.com</td><td class=\"ds-up\">Up 200</td><td>168 ms</td><td></td></tr><tr class=\"ds-down\"><td>11:45:34</td><td>api.yoursite.com/health</td><td class=\"ds-dn\">Down</td><td>\u2013</td><td>No answer within 5 seconds</td></tr></table>",
+      "css": ".ds-board{width:100%;border-collapse:collapse;background:#fff;border:1px solid #d4d4d4;border-radius:10px;font:400 15px 'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}.ds-board td{height:48px;padding:0 12px;border-bottom:1px solid #e6e6e6}.ds-up{color:#157f3c;font-family:Geist,sans-serif;font-weight:500}.ds-dn{color:#c81e1e;font-family:Geist,sans-serif;font-weight:500}.ds-down td{background:#fdf0ef}.ds-down td:last-child{color:#c81e1e;font-family:Geist,sans-serif}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The departure board",
+    "overview": "Checks run like trains: every one has a time, a site and an outcome, and the page is the timetable that records them. Vercel and Cloudflare register: near-white ground, black type, hairline rules, Geist and Geist Mono, one orange signal.",
+    "keyCharacteristics": [
+      "The record is the interface",
+      "Mono for measured data only",
+      "One accent meaning now or yours",
+      "Failures take the whole row",
+      "Nothing moves as data arrives"
+    ],
+    "dos": [
+      "Show real times, codes and milliseconds",
+      "Label sample data",
+      "Keep up and down for check results"
+    ],
+    "donts": [
+      "Orange text in the light signal shade",
+      "Hero plus feature cards",
+      "Implying alerts, status pages or pricing"
+    ]
+  }
+}
