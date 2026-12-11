@@ -114,7 +114,7 @@ export function AddMonitor() {
       </div>
 
       <div className="nd-add-end">
-        <p id="add-monitor-note" className={problem ? 'nw-bad' : undefined}>
+        <p id="add-monitor-note" className={problem ? 'pb-bad' : undefined}>
           {problem ? (
             <span role="alert">{problem[1]}</span>
           ) : parts && !/\s/.test(form.url.trim()) ? (

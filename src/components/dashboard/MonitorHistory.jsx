@@ -100,9 +100,9 @@ function History({ health }) {
           </thead>
           <tbody>
             {probes.slice(0, showAll ? undefined : FIRST_ROWS).map((probe) => (
-              <tr key={probe.id}>
+              <tr key={probe.id} className={probe.is_up ? 'is-up' : 'is-down'}>
                 <td>{formatWhen(probe.timestamp)}</td>
-                <td className={probe.is_up ? 'nw-good' : 'nw-bad'}>
+                <td className={probe.is_up ? 'pb-good' : 'pb-bad'}>
                   {probe.is_up ? 'Up' : 'Down'}
                 </td>
                 <td>{probe.is_up ? formatMs(probe.latency_ms) : '–'}</td>
@@ -156,7 +156,7 @@ export function MonitorHistory({ monitor }) {
     <section className="nd-panel nd-history" aria-label={`History of ${monitor.name}`}>
       {health?.probes.length ? <History health={health} /> : <p>{problem ?? 'Loading…'}</p>}
       {problem && health?.probes.length ? (
-        <p role="alert" className="nw-bad">
+        <p role="alert" className="pb-bad">
           Couldn't get the latest checks: {problem}
         </p>
       ) : null}

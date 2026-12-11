@@ -8,7 +8,7 @@ import { Toast } from '../components/ui/Toast.jsx';
 import { AppProvider, useApp } from '../context/AppContext.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { formatTime } from '../lib/format.js';
-import '../styles/nightWatch.css';
+import '../styles/board.css';
 import './dashboard.css';
 
 function DashboardContent() {
@@ -45,22 +45,24 @@ function DashboardContent() {
   }, [state.formOpen]);
 
   return (
-    <div className="nw nd">
-      <AppHeader>{isAdmin ? <Link to="/admin">Admin</Link> : null}</AppHeader>
+    <div className="pb nd">
+      <AppHeader>
+        {isAdmin ? (
+          <Link to="/admin" className="pb-button is-plain">
+            Admin
+          </Link>
+        ) : null}
+      </AppHeader>
       <main>
-        <div className="nd-band">
-          <div className="nd-wrap">
-            {user && user.is_verified === false ? (
-              <p className="nd-notice">
-                Verify your email to start monitoring. The link is in the email we sent you.
-              </p>
-            ) : null}
-
-            <Summary />
-          </div>
-        </div>
-
         <div className="nd-wrap">
+          {user && user.is_verified === false ? (
+            <p className="nd-notice">
+              Verify your email to start monitoring. The link is in the email we sent you.
+            </p>
+          ) : null}
+
+          <Summary />
+
           <section className="nd-sheet" aria-labelledby="monitors-heading">
             <div className="nd-bar">
               <h2 id="monitors-heading">Monitors</h2>
