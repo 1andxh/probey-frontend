@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { AuthShell } from '../components/layout/AuthShell.jsx';
+import { Pending } from '../components/ui/Pending.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 
 export function AuthCallbackPage() {
@@ -33,5 +34,5 @@ export function AuthCallbackPage() {
     );
   }
 
-  return <AuthShell title="Signing you in…" />;
+  return <Pending>Signing you in…</Pending>;
 }
