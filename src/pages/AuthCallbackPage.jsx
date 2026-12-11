@@ -26,7 +26,7 @@ export function AuthCallbackPage() {
   if (failure) {
     return (
       <AuthShell title="Sign in failed" intro={failure}>
-        <Link to="/login" className="nw-button nw-auth-next">
+        <Link to="/login" className="pb-button is-solid pb-auth-next">
           Back to sign in
         </Link>
       </AuthShell>

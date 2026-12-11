@@ -6,12 +6,12 @@ export function AuthField({ label, action, hint, ...props }) {
   const hintId = `${id}-hint`;
 
   return (
-    <div className="nw-auth-field">
+    <div className="pb-auth-field">
       <label htmlFor={id}>{label}</label>
       <input id={id} required aria-describedby={hint ? hintId : undefined} {...props} />
       {action}
       {hint ? (
-        <p id={hintId} className="nw-auth-hint">
+        <p id={hintId} className="pb-auth-hint">
           {hint}
         </p>
       ) : null}
@@ -21,7 +21,7 @@ export function AuthField({ label, action, hint, ...props }) {
 
 export function AuthSubmit({ submitting, busyLabel, children }) {
   return (
-    <button type="submit" className="nw-button" disabled={submitting}>
+    <button type="submit" className="pb-button is-solid" disabled={submitting}>
       {submitting ? busyLabel : children}
     </button>
   );

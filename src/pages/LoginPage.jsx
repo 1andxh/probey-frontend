@@ -46,19 +46,19 @@ export function LoginPage() {
       }
     >
       {verified ? (
-        <p role="status" className="nw-notice">
+        <p role="status" className="pb-notice">
           {verified === 'already'
             ? 'Email already verified.'
             : 'Email verified. You can now sign in.'}
         </p>
       ) : null}
       {reset === 'success' ? (
-        <p role="status" className="nw-notice">
+        <p role="status" className="pb-notice">
           Password reset successful. Sign in with your new password.
         </p>
       ) : null}
       {registered === 'verify' ? (
-        <p role="status" className="nw-notice">
+        <p role="status" className="pb-notice">
           Account created. Check your email for the verification link before continuing.
         </p>
       ) : null}
@@ -78,15 +78,15 @@ export function LoginPage() {
           autoComplete="current-password"
           action={<Link to="/forgot-password">Forgot password?</Link>}
         />
-        <p role="alert" className="nw-auth-error">
+        <p role="alert" className="pb-auth-error">
           {error}
         </p>
         <AuthSubmit submitting={submitting} busyLabel="Signing in…">
           Sign in
         </AuthSubmit>
       </form>
-      <div className="nw-auth-or">or</div>
-      <button type="button" className="nw-button is-quiet" onClick={api.auth.googleStart}>
+      <div className="pb-auth-or">or</div>
+      <button type="button" className="pb-button is-line" onClick={api.auth.googleStart}>
         <GoogleIcon />
         Continue with Google
       </button>

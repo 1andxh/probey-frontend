@@ -51,7 +51,7 @@ export function ResetPasswordPage() {
           autoComplete="new-password"
           minLength={8}
         />
-        <p role="alert" className="nw-auth-error">
+        <p role="alert" className="pb-auth-error">
           {error}
         </p>
         <AuthSubmit submitting={submitting} busyLabel="Saving…">

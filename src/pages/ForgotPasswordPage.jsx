@@ -46,11 +46,11 @@ export function ForgotPasswordPage() {
           autoComplete="email"
         />
         {message ? (
-          <p role="status" className="nw-good">
+          <p role="status" className="pb-good">
             {message}
           </p>
         ) : null}
-        <p role="alert" className="nw-auth-error">
+        <p role="alert" className="pb-auth-error">
           {error}
         </p>
         <AuthSubmit submitting={submitting} busyLabel="Sending…">

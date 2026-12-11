@@ -35,7 +35,7 @@ export function RegisterPage() {
   if (successEmail) {
     return (
       <AuthShell title="Check your email" intro={`We sent a verification link to ${successEmail}.`}>
-        <Link to="/login?registered=verify" className="nw-button nw-auth-next">
+        <Link to="/login?registered=verify" className="pb-button is-solid pb-auth-next">
           Go to sign in
         </Link>
       </AuthShell>
@@ -74,7 +74,7 @@ export function RegisterPage() {
           minLength={8}
           hint="At least 8 characters"
         />
-        <p role="alert" className="nw-auth-error">
+        <p role="alert" className="pb-auth-error">
           {error}
         </p>
         <AuthSubmit submitting={submitting} busyLabel="Creating…">

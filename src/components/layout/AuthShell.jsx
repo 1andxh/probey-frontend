@@ -1,22 +1,26 @@
 import { Link } from 'react-router-dom';
-import '../../styles/nightWatch.css';
+import { Logo } from '../home/Logo.jsx';
+import '../../styles/board.css';
 import './auth.css';
 
 export function AuthShell({ title, intro, footer, children }) {
   return (
-    <div className="nw nw-auth">
-      <header className="nw-wrap nw-top">
-        <Link to="/" className="nw-brand">
-          Probey
-        </Link>
+    <div className="pb pb-auth">
+      <header className="pb-top">
+        <div className="pb-wrap">
+          <Link to="/" className="pb-brand">
+            <Logo />
+            Probey
+          </Link>
+        </div>
       </header>
       <main>
-        <div className="nw-auth-panel">
+        <div className="pb-auth-panel">
           <h1>{title}</h1>
-          {intro ? <p className="nw-auth-intro">{intro}</p> : null}
+          {intro ? <p className="pb-auth-intro">{intro}</p> : null}
           {children}
         </div>
-        {footer ? <p className="nw-auth-foot">{footer}</p> : null}
+        {footer ? <p className="pb-auth-foot">{footer}</p> : null}
       </main>
     </div>
   );
