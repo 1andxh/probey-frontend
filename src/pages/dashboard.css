@@ -93,6 +93,9 @@
 .nd-columns { min-height: 40px; padding-block: 0; border-bottom: 1px solid var(--rule); color: var(--muted); font-size: 13px; font-weight: 500; }
 .nd-columns span:nth-child(n + 3) { text-align: right; }
 .nd-list > li + li { border-top: 1px solid var(--rule); }
+/* Rows waiting for their history keep their size but show only a faint placeholder. */
+.nd-list[aria-busy='true'] > li { background: linear-gradient(#f2f2f2 0 0) no-repeat 20px 50% / min(240px, 40%) 12px; }
+.nd-list[aria-busy='true'] > li > * { visibility: hidden; }
 .nd-list > li.is-open { background: #fcfcfc; }
 .nd-list > li:last-child, .nd-list > li:last-child .nd-row { border-radius: 0 0 9px 9px; }
 .nd-name { min-width: 0; }

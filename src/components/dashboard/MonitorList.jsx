@@ -93,6 +93,10 @@ export function MonitorList() {
   }));
   // Problems first. Otherwise they keep the order they came in.
   rows.sort((a, b) => (b.status === 'down') - (a.status === 'down'));
+  // Until the first histories arrive we can't tell which sites are down, so the rows hold
+  // their places hidden. Showing them now would mean moving them once the sort can run.
+  const waiting =
+    loading.health && monitors.some((monitor) => monitor.is_active && !healthById[monitor.id]);
 
   return (
     <>
@@ -102,12 +106,14 @@ export function MonitorList() {
         <span>Uptime</span>
         <span>Average</span>
       </div>
-      <ul className="nd-list">
-        {rows.map(({ monitor, health, status }) => {
+      <ul className="nd-list" aria-busy={waiting}>
+        {rows.map(({ monitor, health, status }, i) => {
           const open = openMonitorId === monitor.id;
           return (
             <MonitorRow
-              key={monitor.id}
+              // While waiting, rows are keyed by place, so sorting draws new rows in place
+              // instead of moving these ones, and a move would count as layout shift.
+              key={waiting ? `place-${i}` : monitor.id}
               monitor={monitor}
               health={health}
               status={status}
