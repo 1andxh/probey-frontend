@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api/client.js';
 import { AppHeader } from '../components/dashboard/AppHeader.jsx';
+import { ConfirmDialog } from '../components/ui/ConfirmDialog.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { formatMs, formatPercent } from '../lib/format.js';
 import '../styles/board.css';
@@ -31,6 +32,8 @@ export function AdminPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [busyUserId, setBusyUserId] = useState(null);
+  const [confirmUser, setConfirmUser] = useState(null);
+  const deleteRef = useRef(null);
 
   async function loadAdminData() {
     setLoading(true);
@@ -56,8 +59,7 @@ export function AdminPage() {
       setError('Admins cannot delete their own account from this screen.');
       return;
     }
-    if (!window.confirm(`Delete ${target.email} and all of their monitors?`)) return;
-
+    setConfirmUser(null);
     setBusyUserId(target.id);
     setError('');
     try {
@@ -160,7 +162,10 @@ export function AdminPage() {
                               className="nd-button is-danger"
                               disabled={busyUserId === item.id}
                               aria-label={`Delete ${item.email}`}
-                              onClick={() => onDeleteUser(item)}
+                              onClick={(event) => {
+                                deleteRef.current = event.currentTarget;
+                                setConfirmUser(item);
+                              }}
                             >
                               {busyUserId === item.id ? 'Deleting…' : 'Delete'}
                             </button>
@@ -178,6 +183,18 @@ export function AdminPage() {
           </section>
         </div>
       </main>
+      <ConfirmDialog
+        open={confirmUser !== null}
+        title="Delete this user?"
+        confirmLabel="Delete user"
+        onConfirm={() => onDeleteUser(confirmUser)}
+        onClose={() => setConfirmUser(null)}
+        returnFocus={deleteRef}
+      >
+        {confirmUser
+          ? `${confirmUser.email} and their ${confirmUser.monitor_count === 1 ? 'monitor' : `${confirmUser.monitor_count} monitors`} will be deleted. This can't be undone.`
+          : null}
+      </ConfirmDialog>
     </div>
   );
 }

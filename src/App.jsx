@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { Pending } from './components/ui/Pending.jsx';
 import './styles/board.css';
 import { AuthProvider, useAuth } from './context/AuthContext.jsx';
 import { AdminPage } from './pages/AdminPage.jsx';
@@ -11,11 +12,7 @@ import { RegisterPage } from './pages/RegisterPage.jsx';
 import { ResetPasswordPage } from './pages/ResetPasswordPage.jsx';
 
 function LoadingScreen() {
-  return (
-    <main className="pb pb-loading">
-      <p role="status">Loading…</p>
-    </main>
-  );
+  return <Pending>Loading…</Pending>;
 }
 
 function ProtectedRoute({ children }) {
