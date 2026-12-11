@@ -1,5 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import './styles/nightWatch.css';
+import './styles/board.css';
 import { AuthProvider, useAuth } from './context/AuthContext.jsx';
 import { AdminPage } from './pages/AdminPage.jsx';
 import { AuthCallbackPage } from './pages/AuthCallbackPage.jsx';
@@ -12,7 +12,7 @@ import { ResetPasswordPage } from './pages/ResetPasswordPage.jsx';
 
 function LoadingScreen() {
   return (
-    <main className="nw nw-loading">
+    <main className="pb pb-loading">
       <p role="status">Loading…</p>
     </main>
   );

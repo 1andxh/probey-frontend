@@ -65,6 +65,9 @@ html:has(.pb) { background: #fafafa; color-scheme: light; }
 .pb-button.is-plain { color: var(--muted); }
 .pb-button[aria-disabled='true'] { cursor: progress; opacity: 0.7; }
 
+/* ─── Loading screen ─────────────────────────────────── */
+.pb-loading { display: grid; place-items: center; color: var(--muted); font-size: 15px; }
+
 /* ─── Footer ───────────────────────────────────────────── */
 .pb-footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px; }
 .pb-footer > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; min-height: 64px; }
