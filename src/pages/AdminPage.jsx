@@ -4,7 +4,7 @@ import { api } from '../api/client.js';
 import { AppHeader } from '../components/dashboard/AppHeader.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { formatMs, formatPercent } from '../lib/format.js';
-import '../styles/nightWatch.css';
+import '../styles/board.css';
 import './dashboard.css';
 
 const statItems = [
@@ -74,28 +74,26 @@ export function AdminPage() {
   const mostMonitors = Math.max(1, ...users.map((item) => item.monitor_count));
 
   return (
-    <div className="nw nd">
+    <div className="pb nd">
       <AppHeader>
-        <Link to="/dashboard">Dashboard</Link>
+        <Link to="/dashboard" className="pb-button is-plain">
+          Dashboard
+        </Link>
       </AppHeader>
       <main>
-        <div className="nd-band">
-          <div className="nd-wrap">
-            <section className="nd-summary" aria-label="Platform summary">
-              <h1>Admin</h1>
-              <dl className="nd-figures">
-                {statItems.map(([label, getter]) => (
-                  <div key={label}>
-                    <dt>{label}</dt>
-                    <dd>{stats ? getter(stats) : '–'}</dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-          </div>
-        </div>
-
         <div className="nd-wrap">
+          <section className="nd-summary" aria-label="Platform summary">
+            <h1>Admin</h1>
+            <dl className="nd-figures">
+              {statItems.map(([label, getter]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{stats ? getter(stats) : '–'}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+
           <section className="nd-sheet" aria-labelledby="users-heading">
             <div className="nd-bar">
               <h2 id="users-heading">Users</h2>
@@ -110,7 +108,7 @@ export function AdminPage() {
             </div>
 
             {error ? (
-              <p role="alert" className="nw-bad">
+              <p role="alert" className="pb-bad nd-message">
                 {error}
               </p>
             ) : null}
@@ -174,7 +172,7 @@ export function AdminPage() {
                 </table>
               ) : null}
               {users.length === 0 && !error ? (
-                <p>{loading ? 'Loading…' : 'No users found.'}</p>
+                <p className="nd-message">{loading ? 'Loading…' : 'No users found.'}</p>
               ) : null}
             </div>
           </section>
